@@ -6,14 +6,12 @@ export function ControlSonido() {
   const [abierto, setAbierto] = useState(false);
   const [, refrescar] = useState(0);
   const set = (f: () => void) => { f(); sonido.despertar(); sonido.aplicarVolumen(); refrescar(x => x + 1); };
-  const silencio = !sonido.efectosOn && !sonido.musicaOn;
+  const silencio = !sonido.efectosOn;
   return (
     <div className="control-sonido">
       <button className="btn chico sec" title="Sonido" onClick={() => setAbierto(a => !a)}>{silencio ? '🔇' : '🔊'}</button>
       {abierto && (
         <div className="popover">
-          <label><input type="checkbox" checked={sonido.musicaOn} onChange={e => set(() => (sonido.musicaOn = e.target.checked))} /> Música</label>
-          <input type="range" min={0} max={1} step={0.05} value={sonido.volMusica} onChange={e => set(() => (sonido.volMusica = Number(e.target.value)))} />
           <label><input type="checkbox" checked={sonido.efectosOn} onChange={e => set(() => (sonido.efectosOn = e.target.checked))} /> Efectos</label>
           <input type="range" min={0} max={1} step={0.05} value={sonido.volEfectos} onChange={e => set(() => (sonido.volEfectos = Number(e.target.value)))} />
           <button className="btn chico sec" onClick={() => { sonido.despertar(); sonido.efecto('gana'); }}>Probar sonido</button>

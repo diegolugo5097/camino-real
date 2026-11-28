@@ -151,3 +151,63 @@
 .cs-mi-region small { font-family: 'Nunito'; font-size: 14px; opacity: .8; }
 .cs-reg { justify-content: flex-start; }
 @media (max-width: 760px), (max-height: 520px) { .cs-poderes.fila { flex-direction: column; } }
+
+/* ================= Inicio v2 ================= */
+.ini2 { position: fixed; inset: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 4vh 5vw; gap: 3vw;
+  color: #fbf4e4; font-family: 'Nunito', sans-serif; background: #0b1026; }
+.ini2-fondo { position: absolute; inset: -20px; background-position: center; background-size: cover; filter: blur(10px) saturate(1.1) brightness(.45); transform: scale(1.05); }
+.ini2-fondo::after { content: ''; position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 25% 50%, rgba(20, 27, 61, .55), rgba(11, 16, 38, .2) 60%),
+  linear-gradient(90deg, rgba(11, 16, 38, .85) 0%, rgba(11, 16, 38, .35) 55%, rgba(11, 16, 38, .55) 100%); }
+.ini2-franja { position: absolute; left: 0; right: 0; height: 12px; background: var(--mola); z-index: 2; }
+.ini2-franja.arriba { top: 0; } .ini2-franja.abajo { bottom: 0; height: 8px; opacity: .85; }
+.ini2 .inicio-sonido { position: absolute; top: 22px; right: 22px; z-index: 5; }
+.ini2-izq { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 2.2vh; max-width: 620px; }
+.ini2-pre { font-weight: 900; text-transform: uppercase; letter-spacing: .32em; font-size: clamp(.7rem, 1.1vw, .95rem); color: #f2b705; animation: aparece .6s both; }
+.ini2-titulo { margin: -1vh 0 0; font-family: 'Lilita One'; font-weight: 400; font-size: clamp(3.4rem, 8.4vw, 8.2rem); line-height: .88; color: #fbf4e4;
+  text-shadow: 0 .06em 0 #0b1026, 0 0 .5em rgba(242, 183, 5, .35); animation: entraDec .6s cubic-bezier(.3, 1.4, .5, 1) both; }
+.ini2-titulo span { color: #f2b705; display: inline-block; }
+.ini2-regiones { display: flex; gap: clamp(6px, 1vw, 14px); flex-wrap: wrap; }
+.ini2-reg { display: flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 99px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .15);
+  font-family: 'Lilita One'; font-size: clamp(.8rem, 1.05vw, 1rem); animation: subeRegion .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+.ini2-reg .ico { width: clamp(28px, 2.6vw, 38px); height: clamp(28px, 2.6vw, 38px); font-size: 24px; }
+.ini2-menu { display: flex; flex-direction: column; gap: 12px; margin-top: 1vh; width: min(520px, 100%); }
+.ini2-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ini2-btn { display: flex; align-items: center; gap: 14px; text-align: left; border: 0; cursor: pointer; border-radius: 20px; padding: 12px 18px; color: #fbf4e4; font-family: inherit;
+  background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18), 0 6px 0 rgba(0, 0, 0, .35); backdrop-filter: blur(6px);
+  transition: transform .15s, box-shadow .15s, background .15s; animation: aparece .5s .3s both; }
+.ini2-btn:hover { transform: translateY(-3px); background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 2px #f2b705, 0 9px 0 rgba(0, 0, 0, .35); }
+.ini2-btn:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px #f2b705, 0 2px 0 rgba(0, 0, 0, .35); }
+.ini2-btn > .ico { width: 46px; height: 46px; font-size: 32px; flex: 0 0 auto; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .3)); }
+.ini2-btn b { display: block; font-family: 'Lilita One'; font-weight: 400; font-size: clamp(1.1rem, 1.7vw, 1.55rem); line-height: 1.05; }
+.ini2-btn small { display: block; font-size: 13px; opacity: .75; margin-top: 2px; }
+.ini2-btn.principal { color: #141b3d; background: linear-gradient(#ffe27a, #f2b705 60%, #d99a10); box-shadow: 0 7px 0 #8a5a0c, 0 0 34px rgba(242, 183, 5, .35); padding: 16px 20px; }
+.ini2-btn.principal b { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+.ini2-btn.principal small { opacity: .8; }
+.ini2-btn.principal:hover { box-shadow: 0 10px 0 #8a5a0c, 0 0 44px rgba(242, 183, 5, .55); background: linear-gradient(#fff0a8, #f5c21f 60%, #e0a516); }
+.ini2-btn.volver { background: linear-gradient(#7ee08a, #2f8a3a); box-shadow: 0 6px 0 #1c5e25; }
+.ini2-btn.verde { background: rgba(47, 138, 58, .45); box-shadow: inset 0 0 0 2px rgba(126, 224, 138, .6), 0 6px 0 rgba(0, 0, 0, .35); }
+.ini2-btn.chico { padding: 10px 14px; gap: 10px; }
+.ini2-btn.chico > .ico { width: 36px; height: 36px; }
+.ini2-btn.chico b { font-size: clamp(1rem, 1.4vw, 1.25rem); }
+.ini2-galeria { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; color: #ffe27a; font-weight: 800; text-decoration: none; padding: 4px 6px; border-radius: 10px; }
+.ini2-galeria .ico { width: 24px; height: 24px; }
+.ini2-galeria:hover { background: rgba(255, 255, 255, .08); }
+/* Abanico de cartas */
+.ini2-der { position: relative; z-index: 2; height: 100%; display: grid; place-items: center; }
+.ini2-abanico { position: relative; width: 230px; height: 331px; }
+.ini2-carta { position: absolute; left: 0; top: 0; transform-origin: 50% 120%; transform: rotate(calc(var(--i) * 11deg)) translateX(calc(var(--i) * 34px));
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .55)); animation: abanico .8s cubic-bezier(.3, 1.3, .5, 1) both; animation-delay: calc((var(--i) + 2) * 90ms + .2s); transition: transform .25s; }
+.ini2-carta:nth-child(3) { z-index: 3; } .ini2-carta:nth-child(2), .ini2-carta:nth-child(4) { z-index: 2; }
+@keyframes abanico { from { transform: rotate(0) translateY(60px) scale(.8); opacity: 0; } }
+.ini2-abanico:hover .ini2-carta { transform: rotate(calc(var(--i) * 15deg)) translateX(calc(var(--i) * 52px)) translateY(-10px); }
+.ini2-pie { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 3; text-align: center; font-size: 13px; opacity: .6; }
+@media (max-width: 900px), (max-height: 520px) {
+  .ini2 { grid-template-columns: 1fr; justify-items: center; padding: 3vh 4vw 5vh; }
+  .ini2-der { display: none; }
+  .ini2-izq { align-items: center; text-align: center; }
+  .ini2-regiones { justify-content: center; }
+  .ini2-menu { align-items: stretch; }
+  .ini2-galeria { align-self: center; }
+}
+@media (max-height: 520px) { .ini2-titulo { font-size: 3rem; } .ini2-btn small { display: none; } .ini2-menu { gap: 8px; } .ini2-pie { display: none; } }

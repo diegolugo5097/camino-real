@@ -13,7 +13,10 @@ const avisar = () => oyentes.forEach(f => f());
 const abrir = (id: string | null) => { abierta = id; avisar(); };
 
 /** Evita que el clic que sigue a soltar una carta ampliada la juegue. */
+let tragando = false;
 function tragarClic() {
+  if (tragando) return;
+  tragando = true; setTimeout(() => { tragando = false; }, 400);
   const f = (e: Event) => { e.stopPropagation(); e.preventDefault(); };
   window.addEventListener('click', f, { capture: true, once: true });
   setTimeout(() => window.removeEventListener('click', f, { capture: true }), 400);
@@ -65,6 +68,13 @@ function lineas(d: CartaDef): [string, string, string][] {
 export function Ampliada() {
   const id = useSyncExternalStore(f => { oyentes.add(f); return () => oyentes.delete(f); }, () => abierta, () => null);
   useEffect(() => { const f = () => abrir(null); addEventListener('blur', f); return () => removeEventListener('blur', f); }, []);
+  // La vista ampliada tapa la pantalla: se cierra al soltar en cualquier parte
+  useEffect(() => {
+    if (!id) return;
+    const soltar = () => { tragarClic(); abrir(null); };
+    addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
+    return () => { removeEventListener('pointerup', soltar); removeEventListener('pointercancel', soltar); };
+  }, [id]);
   if (!id) return null;
   const d = carta(id);
   if (!d) return null;

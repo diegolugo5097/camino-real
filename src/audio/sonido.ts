@@ -13,7 +13,7 @@ const CONF = 'arrieros-y-cuchillos:sonido';
 class MotorSonido {
   ctx: AudioContext | null = null;
   master!: GainNode; sfx!: GainNode; musica!: GainNode; reverb!: ConvolverNode; reverbGain!: GainNode;
-  volEfectos = 0.8; volMusica = 0.35; efectosOn = true; musicaOn = true;
+  volEfectos = 0.8; volMusica = 0.35; efectosOn = true; musicaOn = false;
   private cache = new Map<string, AudioBuffer>();
   private ambiente: Ambiente = null;
   private timer: number | null = null;

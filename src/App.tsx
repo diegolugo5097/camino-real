@@ -30,7 +30,7 @@ export default function App() {
   }, [pantalla, red.conectado]);
 
   const jugando = pantalla !== 'inicio' && !!red.sala?.enJuego && !!red.estado;
-  useSonidos(jugando ? red.estado : null, true, jugando && red.sala ? red.estado?.players[red.sala.miAsiento]?.personaje : undefined);
+  useSonidos(jugando ? red.estado : null, false); // sin música de fondo: solo efectos
 
   const alInicio = () => { setPantalla('inicio'); history.replaceState(null, '', location.pathname); };
   // En celulares, al entrar se pide pantalla completa en horizontal

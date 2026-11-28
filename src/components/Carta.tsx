@@ -6,10 +6,10 @@ import { carta, CartaDef, Ef, FACCIONES, IMG, textoEf, Heroe } from '../game/dat
 
 /** Disparadores: [campo, etiqueta, clase, ayuda] */
 const TRIG = [
-  ['entrada', 'Al entrar', 'entrar', 'Se activa cuando pones este campeón en juego'],
-  ['alDescartar', 'Al descartarla', 'descartar', 'Se activa si la descartas de tu mano (porque un rival te obliga o porque tú decides)'],
-  ['alDerribar', 'Al caer', 'caer', 'Última voluntad: se activa cuando un rival derriba este campeón'],
-  ['alComprar', 'Al comprarla', 'comprar', 'Se activa en el momento en que la compras'],
+  ['entrada', 'Al entrar', 'entrar', 'Al entrar: se activa cuando pones este campeón en juego'],
+  ['alDescartar', 'Al descartar', 'descartar', 'Al descartarla: se activa si la descartas de tu mano (porque un rival te obliga o porque tú decides)'],
+  ['alDerribar', 'Al caer', 'caer', 'Al caer: última voluntad, se activa cuando un rival derriba este campeón'],
+  ['alComprar', 'Al comprar', 'comprar', 'Al comprarla: se activa en el momento en que la compras'],
 ] as const;
 const TIPO: Record<CartaDef['tipo'], string> = { accion: 'Acción', objeto: 'Objeto', campeon: 'Campeón' };
 const ICO_TRIG: Record<string, string> = { entrar: 'entrar', descartar: 'al-descartar', caer: 'caer', comprar: 'comprar' };
@@ -20,6 +20,7 @@ function textoCorto(e: Ef): string {
     case 'robar': return e.n === 1 ? 'Roba 1 carta' : `Roba ${e.n} cartas`;
     case 'vidaXCampeon': return `+${e.n} vida por campeón`;
     case 'combateXCampeon': return `+${e.n} combate por campeón`;
+    case 'preparar': return 'Prepara un campeón tuyo';
     default: return textoEf([e]);
   }
 }

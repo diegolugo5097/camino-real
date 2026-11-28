@@ -262,3 +262,12 @@
 .amp-frase { margin: 10px 0 0; font-style: italic; opacity: .8; font-size: 14px; }
 .amp-ayuda { margin: 10px 0 0; font-size: 12px; opacity: .5; text-align: right; }
 @media (max-aspect-ratio: 1/1) { .amp { flex-direction: column; } .amp-carta { width: min(300px, 40vh); } .amp-info { width: min(460px, 92vw); } }
+/* Etiquetas de disparadores en una sola línea, sin desbordarse */
+.cr-carta .cr-tag { white-space: nowrap; max-width: none; font-size: 3.3cqw; padding: .8cqw 1.8cqw; letter-spacing: 0; }
+.cr-carta .cr-tag .ico { width: 4.2cqw; height: 4.2cqw; }
+.cr-carta .cr-trig { gap: 1.4cqw; }
+.cr-carta .cr-fila-ef { overflow: hidden; }
+.cr-carta .ef-linea { min-width: 0; }
+.cr-carta .ef-txt { overflow-wrap: anywhere; }
+/* Ampliada: tapa lo de abajo (sin tooltips de otras cartas) */
+.amp { pointer-events: auto; cursor: default; }
