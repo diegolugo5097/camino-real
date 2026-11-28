@@ -1,0 +1,264 @@
+/* ================= Diseño de las cartas (v2): marco con filo de tumbaga, arte grande, cinta, pergamino ================= */
+.ico { display: inline-block; width: 1em; height: 1em; background-size: 400% 400%; background-repeat: no-repeat; vertical-align: middle; flex: 0 0 auto; }
+.ico-img { object-fit: contain; }
+.ico-txt { display: inline-grid; place-items: center; line-height: 1; font-style: normal; }
+
+.cr-carta {
+  --oro1: #ffe48a; --oro2: #f2b705; --oro3: #9a6400;
+  display: flex; flex-direction: column; padding: 2.6cqw; border-radius: 6.5cqw; overflow: visible;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--fc) 55%, transparent), transparent 60%),
+    linear-gradient(165deg, color-mix(in srgb, var(--fc) 70%, #0b1026), #10163a 70%);
+  box-shadow: 0 0 0 .7cqw #0b1026, 0 4cqw 8cqw rgba(0, 0, 0, .55);
+}
+/* Filo dorado interior (no lo tapan los brillos de estado, que usan box-shadow) */
+.cr-carta::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4;
+  box-shadow: inset 0 0 0 .9cqw var(--oro2), inset 0 0 0 1.5cqw rgba(11, 16, 38, .85), inset 0 0 0 2cqw rgba(255, 228, 138, .35); }
+
+/* Arte grande arriba */
+.cr-carta .cr-arte { position: relative; margin: 0; height: 74cqw; border: 0; border-radius: 4.5cqw 4.5cqw 1.5cqw 1.5cqw; overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #fff7e6, var(--fcl)); box-shadow: inset 0 0 0 .6cqw rgba(0, 0, 0, .4); flex: 0 0 auto; }
+.cr-carta .cr-arte::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 16, 38, .55) 0%, transparent 28%, transparent 78%, rgba(11, 16, 38, .45) 100%); }
+.cr-carta .cr-arte img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.cr-carta.f-arrieros .cr-arte img { margin-top: 14cqw; height: calc(100% - 14cqw); object-position: 50% 6%; }
+.cr-carta.f-arrieros.compacta .cr-arte img { margin-top: 16cqw; height: calc(100% - 16cqw); }
+
+/* Cinta del título encima del arte */
+.cr-carta .cr-cab { position: absolute; left: 2.6cqw; right: 2.6cqw; top: 2.6cqw; z-index: 3; min-height: 0; padding: 2.2cqw 19cqw 3.2cqw 15cqw;
+  display: flex; align-items: center; border-radius: 4.5cqw 4.5cqw 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fc) 92%, #fff) 0%, var(--fc) 45%, color-mix(in srgb, var(--fc) 70%, #000) 100%);
+  box-shadow: inset 0 -.6cqw 0 rgba(0, 0, 0, .25), 0 .8cqw 1.6cqw rgba(0, 0, 0, .35); }
+.cr-carta .cr-cab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2cqw; height: 2.2cqw;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--fc) 70%, #000) 33%, transparent 33%) 0 0 / 4cqw 4cqw, linear-gradient(225deg, color-mix(in srgb, var(--fc) 70%, #000) 33%, transparent 33%) 0 0 / 4cqw 4cqw; }
+.cr-carta .cr-nombre { font-family: 'Lilita One'; color: #fff; font-size: 7cqw; line-height: 1.02; text-shadow: 0 .5cqw 0 rgba(0, 0, 0, .45), 0 0 2cqw rgba(0, 0, 0, .3);
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cr-emblema { position: absolute; left: 1.8cqw; top: 50%; transform: translateY(-58%); width: 11.5cqw; height: 11.5cqw; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 40% 30%, #fff, var(--fcl)); box-shadow: 0 0 0 .7cqw var(--oro2), 0 0 0 1.2cqw #0b1026; font-size: 8cqw; color: var(--fc); }
+.cr-emblema .ico { width: 9cqw; height: 9cqw; }
+
+/* Moneda de costo */
+.cr-carta .cr-costo { position: absolute; right: -2.4cqw; top: -2.4cqw; z-index: 5; width: 20cqw; height: 20cqw; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 50%, transparent 57%, var(--oro3) 58% 61%, transparent 62%),
+    repeating-conic-gradient(from 0deg, var(--oro2) 0 6deg, #d99a10 6deg 12deg),
+    radial-gradient(circle at 35% 30%, var(--oro1), var(--oro2) 55%, var(--oro3));
+  box-shadow: 0 0 0 .8cqw #0b1026, 0 1.2cqw 0 rgba(0, 0, 0, .4), inset 0 0 0 1.4cqw rgba(255, 255, 255, .25); }
+.cr-carta .cr-costo b { width: 13cqw; height: 13cqw; border-radius: 50%; display: grid; place-items: center; font-family: 'Lilita One'; font-size: 10cqw; color: #3a2405;
+  background: radial-gradient(circle at 35% 30%, #fff3b8, var(--oro2) 65%, #c48a08); box-shadow: inset 0 .5cqw 0 rgba(255, 255, 255, .6), inset 0 -.6cqw 0 rgba(0, 0, 0, .25); }
+
+/* Cinta del tipo que monta sobre el borde del arte */
+.cr-carta .cr-tipo { position: relative; z-index: 3; align-self: center; margin: -3.4cqw 0 0; padding: .6cqw 3.8cqw; border-radius: 99px; filter: none;
+  display: inline-flex; align-items: center; gap: 1.2cqw; white-space: nowrap; max-width: 92%; overflow: hidden;
+  background: linear-gradient(#1d2760, #0b1026); color: var(--oro1); font-size: 4cqw; font-weight: 900; letter-spacing: .05em; text-transform: uppercase;
+  box-shadow: 0 0 0 .6cqw var(--oro2), 0 .8cqw 1.4cqw rgba(0, 0, 0, .45); }
+.cr-carta .cr-tipo .ico { width: 5cqw; height: 5cqw; font-size: 4.6cqw; }
+
+/* Pergamino con los efectos */
+.cr-carta .cr-texto { position: relative; flex: 1; margin: 1.6cqw 0 0; padding: 2.8cqw 2.6cqw 3.4cqw; border-radius: 1.5cqw 1.5cqw 4.5cqw 4.5cqw;
+  background: radial-gradient(ellipse at 50% 0%, #fffaf0, transparent 70%), linear-gradient(180deg, #fbf4e4, #efdfbd);
+  box-shadow: inset 0 0 0 .5cqw rgba(201, 138, 26, .55), inset 0 0 4cqw rgba(150, 100, 30, .18);
+  color: #2b1d12; gap: 1.6cqw; justify-content: center; font-size: 5.6cqw; min-height: 0; overflow: hidden; }
+.cr-carta .cr-ef { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.6cqw 3cqw; }
+.cr-carta .cr-aliado, .cr-carta .cr-sac, .cr-carta .cr-trig { position: relative; display: flex; align-items: center; gap: 2cqw; text-align: left; justify-content: flex-start;
+  border: 0; border-top: .45cqw solid rgba(201, 138, 26, .55); background: none; border-radius: 0; padding: 1.8cqw 0 0; flex-wrap: nowrap; }
+.cr-carta .cr-aliado::before, .cr-carta .cr-sac::before, .cr-carta .cr-trig::before { content: ''; position: absolute; left: 50%; top: -1.2cqw; width: 2cqw; height: 2cqw; transform: translateX(-50%) rotate(45deg);
+  background: var(--oro2); box-shadow: 0 0 0 .4cqw #fbf4e4; }
+.cr-fila-ef { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.2cqw 2.4cqw; min-width: 0; }
+.cr-carta .cr-ico { width: 10.5cqw; height: 10.5cqw; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; font-size: 6.5cqw; color: #fff;
+  background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--fc) 70%, #fff), var(--fc)); box-shadow: 0 0 0 .6cqw var(--oro2), 0 .6cqw 0 rgba(0, 0, 0, .3); }
+.cr-carta .cr-ico .ico { width: 8.5cqw; height: 8.5cqw; }
+.cr-carta .cr-sac .cr-ico { background: radial-gradient(circle at 40% 30%, #6b4a8f, #2c1a45); }
+.cr-carta .cr-usar { width: 9cqw; height: 9cqw; border-radius: 50%; display: grid; place-items: center; background: #2f6b33; color: #fff; font-size: 6cqw; box-shadow: 0 0 0 .5cqw var(--oro2); }
+.cr-carta .cr-usar .ico { width: 7cqw; height: 7cqw; }
+
+/* Efectos con ícono grande y número encima */
+.ef-gr { position: relative; display: inline-grid; place-items: center; width: 15cqw; height: 15cqw; flex: 0 0 auto; }
+.ef-gr > .ico { width: 15cqw; height: 15cqw; font-size: 14cqw; filter: drop-shadow(0 .6cqw 0 rgba(0, 0, 0, .25)); }
+.ef-gr > b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Lilita One'; font-size: 9cqw; color: #fff;
+  text-shadow: -.5cqw -.5cqw 0 #1a0f07, .5cqw -.5cqw 0 #1a0f07, -.5cqw .5cqw 0 #1a0f07, .5cqw .5cqw 0 #1a0f07, 0 .9cqw 0 #1a0f07; }
+.ef-gr > b::before { content: '+'; font-size: .7em; margin-right: .05em; }
+.ico-txt.ico-vida { color: #d23b2b; } .ico-txt.ico-oro { color: #e0a526; } .ico-txt.ico-combate { color: #7a1c10; }
+.ef-linea { display: inline-flex; align-items: center; gap: 1.2cqw; font-weight: 800; line-height: 1.1; }
+.ef-linea > .ico { width: 7cqw; height: 7cqw; font-size: 6cqw; color: var(--fc); filter: brightness(.8); }
+.ef-txt { font-size: 5cqw; }
+.ef-opcion { display: inline-flex; align-items: center; gap: 1.6cqw; padding: .8cqw 2cqw; border-radius: 3cqw; background: rgba(201, 138, 26, .14); box-shadow: inset 0 0 0 .4cqw rgba(201, 138, 26, .4); }
+.ef-opcion > i { font-family: 'Lilita One'; font-style: normal; font-size: 6cqw; color: #8a5a0c; }
+.ef-lado { display: inline-flex; align-items: center; gap: 1.6cqw; flex-wrap: wrap; justify-content: center; }
+.ef-desc { display: flex; flex-direction: column; align-items: center; gap: .8cqw; }
+.ef-desc .ef-linea > span { font-size: 4.6cqw; }
+
+/* Etiquetas de disparadores */
+.cr-carta .cr-tag { display: inline-flex; align-items: center; gap: .8cqw; flex: 0 0 auto; font-size: 3.6cqw; padding: .7cqw 2cqw; border-radius: 99px; box-shadow: 0 .5cqw 0 rgba(0, 0, 0, .3); max-width: 34cqw; line-height: 1.05; white-space: normal; text-align: center; }
+.cr-carta .cr-tag .ico { width: 4.6cqw; height: 4.6cqw; font-size: 4cqw; }
+
+/* Escudo de defensa */
+.cr-carta .cr-defensa { position: absolute; right: -3cqw; bottom: -3cqw; z-index: 5; width: 19cqw; height: 22cqw; border: 0; border-radius: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  clip-path: polygon(50% 0, 100% 14%, 100% 58%, 50% 100%, 0 58%, 0 14%); background: linear-gradient(160deg, #e6e9ff, #8a93c9 30%, #3b4374 75%, #232a55); filter: drop-shadow(0 1cqw 0 rgba(0, 0, 0, .45)); }
+.cr-carta .cr-defensa::before { content: ''; position: absolute; inset: 1.2cqw; clip-path: inherit; background: linear-gradient(170deg, #4b5596, #232a55); }
+.cr-carta .cr-defensa b { position: relative; font-family: 'Lilita One'; font-size: 10cqw; color: #fff; line-height: 1; margin-top: -1.5cqw; text-shadow: 0 .6cqw 0 rgba(0, 0, 0, .5); }
+.cr-carta .cr-defensa small { position: relative; font-size: 2.6cqw; font-weight: 900; text-transform: uppercase; color: #3a2405; }
+.cr-carta .cr-defensa.guardia { width: 22cqw; height: 25cqw; background: linear-gradient(160deg, #fff3b8, var(--oro2) 35%, var(--oro3)); }
+.cr-carta .cr-defensa.guardia::before { background: linear-gradient(170deg, #ffd34d, #c98a04); }
+.cr-carta .cr-defensa.guardia b { color: #3a2405; text-shadow: 0 .5cqw 0 rgba(255, 255, 255, .5); }
+
+/* Versión compacta (descarte, campeones pequeños): solo título y arte */
+.cr-carta.compacta { aspect-ratio: 5 / 6.4; }
+.cr-carta.compacta .cr-arte { height: auto; flex: 1; border-radius: 4.5cqw; }
+.cr-carta.compacta .cr-nombre { font-size: 8.5cqw; }
+
+/* Placeholder de arte con el nuevo marco */
+.cr-carta .cr-arte-pendiente { padding-top: 14cqw; }
+.cr-carta .cr-arte-pendiente span { display: none; }
+
+/* Usado: girado y apagado */
+.cr-carta.usado { filter: grayscale(.65) brightness(.7); }
+
+/* Galería (?galeria) */
+.galeria { display: block; padding: 30px 30px 40px; }
+.gal-tit { font-family: 'Lilita One'; font-weight: 400; font-size: 40px; margin: 6px 0 10px; }
+.gal-sub { font-family: 'Lilita One'; font-weight: 400; font-size: 26px; color: #f2b705; margin: 26px 0 14px; }
+.gal-sub small { font-family: 'Nunito'; font-size: 16px; color: #fbf4e4; opacity: .6; }
+.gal-grid { display: flex; flex-wrap: wrap; gap: 26px 22px; }
+
+/* ================= Pantalla de decisiones (descartar, elegir rival, elegir efecto) ================= */
+.cr-mesa .cr-decision { background: rgba(5, 8, 22, .72); backdrop-filter: blur(3px); z-index: 45; }
+.cr-mesa .cr-decision-caja { width: min(1280px, 94%); max-height: 90%; background: linear-gradient(170deg, #1d2760, #10163a 70%); color: #fbf4e4; border: 0; border-radius: 28px;
+  padding: 28px 30px 24px; text-align: center; box-shadow: 0 0 0 4px #f2b705, 0 0 0 9px rgba(11, 16, 38, .9), 0 30px 70px rgba(0, 0, 0, .7); overflow-y: auto; }
+.cr-mesa .cr-decision-caja::before { height: 12px; }
+.cr-mesa .cr-decision-caja h2 { font-family: 'Lilita One'; font-weight: 400; font-size: 34px; margin: 6px 0 4px; color: #ffe27a; text-shadow: 0 4px 0 rgba(0, 0, 0, .4); }
+.cr-dec-texto { margin: 0 0 6px; opacity: .85; font-size: 17px; }
+.cr-dec-cartas { display: flex; justify-content: center; align-items: flex-end; gap: 18px; flex-wrap: wrap; padding: 26px 10px 10px; }
+.cr-dec-carta { position: relative; background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; color: #fbf4e4; font-family: inherit;
+  animation: decEntra .35s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(var(--k) * 45ms); transition: transform .18s; }
+@keyframes decEntra { from { opacity: 0; transform: translateY(40px) rotate(-4deg); } }
+.cr-dec-carta:hover { transform: translateY(-16px) scale(1.05); }
+.cr-dec-carta:hover .cr-carta { box-shadow: 0 0 0 .7cqw #0b1026, 0 0 0 3cqw #ff8a5c, 0 0 12cqw 5cqw rgba(255, 120, 70, .65); }
+.cr-dec-carta.trig .cr-carta { box-shadow: 0 0 0 .7cqw #0b1026, 0 0 0 3cqw #b06ae0, 0 0 12cqw 4cqw rgba(176, 106, 224, .7); animation: latido 1.4s infinite; }
+.cr-dec-trig { display: inline-flex; align-items: center; gap: 6px; background: #8e44ad; color: #fff; font-weight: 900; font-size: 13px; padding: 4px 12px; border-radius: 99px; box-shadow: 0 3px 0 #4a1f63; }
+.cr-dec-trig .ico { width: 16px; height: 16px; }
+.cr-dec-carta small { font-size: 13px; opacity: .8; max-width: 168px; }
+.cr-mesa .cr-opciones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 16px; }
+.cr-mesa .cr-opcion { min-width: 190px; background: rgba(255, 255, 255, .08); color: #fbf4e4; border: 0; border-radius: 20px; padding: 14px 16px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .2); transition: transform .15s, box-shadow .15s; }
+.cr-mesa .cr-opcion:hover { background: rgba(242, 183, 5, .18); box-shadow: inset 0 0 0 3px #f2b705, 0 10px 24px rgba(0, 0, 0, .4); transform: translateY(-4px); }
+.cr-mesa .cr-opcion img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; box-shadow: 0 0 0 3px #fbf4e4; background: #cfd5ff; }
+.cr-mesa .cr-opcion b { font-family: 'Lilita One'; font-weight: 400; font-size: 20px; }
+.cr-mesa .cr-opcion small { color: rgba(251, 244, 228, .75); }
+.cr-dec-salida { margin-top: 18px; background: rgba(255, 255, 255, .1); color: #fbf4e4; border: 0; border-radius: 14px; padding: 10px 26px; font-family: 'Lilita One'; font-size: 18px; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25); }
+.cr-dec-salida:hover { background: rgba(255, 255, 255, .18); }
+
+/* ================= Visor del descarte ================= */
+.cr-visor { position: absolute; inset: 0; z-index: 50; background: rgba(5, 8, 22, .78); backdrop-filter: blur(3px); display: grid; place-items: center; animation: aparece .2s; }
+.cr-visor-caja { width: min(1500px, 94%); max-height: 90%; display: flex; flex-direction: column; background: linear-gradient(170deg, #1d2760, #10163a 70%); color: #fbf4e4; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 0 0 4px var(--c, #f2b705), 0 30px 70px rgba(0, 0, 0, .7); animation: entraDec .3s cubic-bezier(.3, 1.4, .5, 1); }
+.cr-visor-cab { display: flex; align-items: center; gap: 16px; padding: 22px 26px 14px; border-bottom: 2px solid rgba(255, 255, 255, .1); position: relative; }
+.cr-visor-cab::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--mola); }
+.cr-visor-ico { width: 54px !important; height: 54px !important; font-size: 44px; color: #f2b705; }
+.cr-visor-cab h2 { font-family: 'Lilita One'; font-weight: 400; font-size: 32px; margin: 0; color: #ffe27a; }
+.cr-visor-cab p { margin: 2px 0 0; opacity: .7; font-size: 15px; }
+.cr-visor-x { margin-left: auto; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .1); color: #fff; font-size: 22px; cursor: pointer; }
+.cr-visor-x:hover { background: #c0392b; }
+.cr-visor-grid { display: flex; flex-wrap: wrap; gap: 26px 22px; padding: 26px; overflow-y: auto; justify-content: center; }
+.cr-visor-carta { position: relative; animation: decEntra .3s both; }
+.cr-visor-n { position: absolute; left: -10px; bottom: -10px; z-index: 6; background: #e8483a; color: #fff; font-family: 'Lilita One'; font-size: 20px; padding: 2px 12px; border-radius: 99px; box-shadow: 0 0 0 3px #fbf4e4, 0 4px 0 #1a0f07; }
+.cr-visor-vacio { padding: 50px; text-align: center; opacity: .7; font-size: 18px; }
+.cr-pila.clic { cursor: pointer; transition: transform .15s; }
+.cr-pila.clic:hover { transform: translateY(-6px); }
+.cr-pila.clic:hover small { color: #f2b705; }
+.cr-ver-desc { background: rgba(255, 255, 255, .12); border: 0; color: inherit; font: inherit; border-radius: 8px; padding: 0 6px; cursor: pointer; }
+.cr-ver-desc:hover { background: #f2b705; color: #141b3d; }
+.cr-mesa .cr-zoom { z-index: 60; }
+.cr-cont-ico { width: 46px; height: 46px; font-size: 38px; object-fit: contain; }
+/* Con las hojas de íconos: los emblemas de región llenan su círculo */
+.cr-emblema:has(.ico:not(.ico-txt)) { background: none; }
+.cr-emblema .ico:not(.ico-txt) { width: 12.5cqw; height: 12.5cqw; }
+.cr-carta .cr-aliado .cr-ico:has(.ico:not(.ico-txt)) { background: none; box-shadow: 0 .6cqw 0 rgba(0, 0, 0, .3); }
+.cr-carta .cr-aliado .cr-ico .ico:not(.ico-txt) { width: 11cqw; height: 11cqw; }
+.cr-carta .cr-sac .cr-ico .ico:not(.ico-txt), .cr-carta .cr-usar .ico:not(.ico-txt) { width: 9cqw; height: 9cqw; }
+.cr-carta .cr-usar:has(.ico:not(.ico-txt)) { background: none; box-shadow: none; }
+.ef-gr > .ico:not(.ico-txt) { width: 16cqw; height: 16cqw; }
+
+/* ================= Diseño v3: arte a sangre en toda la carta y texto en vidrio esmerilado ================= */
+.cr-carta { justify-content: flex-end; }
+.cr-carta .cr-arte { position: absolute; inset: 2.4cqw; height: auto; margin: 0; border-radius: 5cqw; z-index: 0; box-shadow: inset 0 0 0 .5cqw rgba(0, 0, 0, .35); }
+.cr-carta .cr-arte::after { background: linear-gradient(180deg, rgba(11, 16, 38, .35) 0%, transparent 22%, transparent 55%, rgba(11, 16, 38, .25) 100%); }
+.cr-carta .cr-arte img, .cr-carta.t-campeon .cr-arte img, .cr-carta.t-accion .cr-arte img { object-fit: cover; object-position: 50% 35%; }
+.cr-carta.f-arrieros .cr-arte img, .cr-carta.f-arrieros.compacta .cr-arte img { margin-top: 0; height: 100%; object-position: 50% 0%; }
+.cr-carta .cr-cab { left: 2.4cqw; right: 2.4cqw; top: 2.4cqw; border-radius: 5cqw 5cqw 0 0; padding: 2.2cqw 17cqw 2.6cqw 14.5cqw;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fc) 80%, #fff) 0%, var(--fc) 50%, color-mix(in srgb, var(--fc) 75%, #000) 100%); }
+.cr-carta .cr-cab::after { display: none; }
+.cr-carta .cr-cab { box-shadow: inset 0 -.5cqw 0 rgba(0, 0, 0, .25), 0 .6cqw 0 rgba(242, 183, 5, .9), 0 1.4cqw 2cqw rgba(0, 0, 0, .35); }
+.cr-carta .cr-costo { right: 1.4cqw; top: 1.4cqw; width: 17cqw; height: 17cqw; }
+.cr-carta .cr-costo b { width: 11cqw; height: 11cqw; font-size: 8.6cqw; }
+/* Cinta del tipo y panel de vidrio al pie */
+.cr-carta .cr-tipo { position: relative; margin: 0 0 -2.6cqw; z-index: 3; }
+.cr-carta .cr-texto { position: relative; z-index: 2; flex: 0 0 auto; margin: 0 1.2cqw 1.2cqw; padding: 4.4cqw 3cqw 3.2cqw; min-height: 30cqw; max-height: 64cqw;
+  border-radius: 3cqw 3cqw 4.6cqw 4.6cqw; color: #1f140b;
+  background: linear-gradient(180deg, rgba(255, 250, 238, .62), rgba(255, 246, 228, .78));
+  -webkit-backdrop-filter: blur(5px) saturate(1.3); backdrop-filter: blur(5px) saturate(1.3);
+  box-shadow: inset 0 0 0 .45cqw rgba(255, 255, 255, .55), inset 0 .6cqw 0 rgba(255, 255, 255, .5), 0 1cqw 3cqw rgba(0, 0, 0, .3); }
+.cr-carta.t-campeon .cr-texto { padding-right: 18cqw; }
+.cr-carta .cr-aliado, .cr-carta .cr-sac, .cr-carta .cr-trig { border-top-color: rgba(201, 138, 26, .7); }
+.cr-carta .cr-aliado::before, .cr-carta .cr-sac::before, .cr-carta .cr-trig::before { box-shadow: 0 0 0 .4cqw rgba(255, 248, 232, .9); }
+.cr-carta .ef-linea, .cr-carta .ef-txt { text-shadow: 0 0 1.5cqw rgba(255, 255, 255, .9); }
+/* Escudo de defensa dentro del panel, abajo a la derecha */
+.cr-carta .cr-defensa { right: 3.6cqw; bottom: 3.6cqw; width: 15cqw; height: 18cqw; }
+.cr-carta .cr-defensa b { font-size: 8.5cqw; }
+.cr-carta .cr-defensa.guardia { width: 17cqw; height: 20cqw; }
+/* Compacta: solo arte y título */
+.cr-carta.compacta .cr-arte { position: absolute; inset: 2.4cqw; height: auto; }
+.cr-carta .cr-arte-pendiente { padding-top: 0; padding-bottom: 30cqw; }
+.cr-carta .cr-texto { min-height: 38cqw; background: linear-gradient(180deg, rgba(255, 250, 238, .5), rgba(255, 246, 228, .68)); }
+
+/* ================= v3 fiel a la referencia: escena completa + relleno borroso detrás del vidrio ================= */
+.cr-carta .cr-arte img.cr-arte-fondo { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(3cqw) saturate(1.2) brightness(.95); }
+.cr-carta .cr-arte img.cr-arte-img { position: absolute; left: 0; top: 11cqw; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; object-position: 50% 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
+.cr-carta.t-campeon .cr-arte img.cr-arte-img, .cr-carta.t-accion .cr-arte img.cr-arte-img { object-fit: contain; object-position: 50% 0; }
+/* Retratos verticales (Arrieros): llenan toda la carta */
+.cr-carta.f-arrieros .cr-arte img.cr-arte-img { top: 11cqw; height: auto; object-position: 50% 0; }
+.cr-carta.compacta .cr-arte img.cr-arte-img { top: 13cqw; }
+/* La cinta del título va pegada arriba y la escena empieza justo debajo */
+.cr-carta .cr-cab { padding-top: 2.4cqw; padding-bottom: 2.4cqw; }
+/* Panel de vidrio más bajo y más claro, como la referencia */
+.cr-carta .cr-texto { min-height: 32cqw; max-height: 58cqw; padding: 4.6cqw 3cqw 3cqw;
+  background: linear-gradient(180deg, rgba(255, 252, 244, .42), rgba(255, 248, 234, .6));
+  -webkit-backdrop-filter: blur(4px) saturate(1.25); backdrop-filter: blur(4px) saturate(1.25); }
+.cr-carta.t-campeon .cr-texto { padding-right: 17cqw; }
+.cr-carta .cr-arte::after { background: linear-gradient(180deg, rgba(11, 16, 38, .25) 0%, transparent 18%); }
+.cr-carta .cr-texto { min-height: 34cqw; padding: 4.2cqw 2.8cqw 2.6cqw; gap: 1.2cqw; }
+.cr-carta.t-campeon .cr-texto { padding-right: 16cqw; }
+
+/* Leyenda de íconos en «Cómo se juega» */
+.reglas-sub { font-family: 'Lilita One'; font-weight: 400; font-size: 26px; margin: 22px 0 6px; }
+.reglas-iconos section { margin-bottom: 14px; }
+.reglas-iconos h4 { font-family: 'Lilita One'; font-weight: 400; font-size: 18px; margin: 10px 0 8px; color: #8a5a0c; text-transform: uppercase; letter-spacing: .04em; }
+.reglas-iconos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 14px; }
+.reglas-ico { display: flex; align-items: center; gap: 12px; text-align: left; background: rgba(255, 255, 255, .55); border-radius: 14px; padding: 8px 12px; box-shadow: inset 0 0 0 2px rgba(201, 138, 26, .3); }
+.reglas-ico > .ico { width: 46px; height: 46px; font-size: 34px; flex: 0 0 auto; }
+.reglas-ico b { display: block; font-size: 16px; }
+.reglas-ico span { display: block; font-size: 14px; line-height: 1.25; opacity: .85; }
+.reglas li .ico, .reglas p .ico { width: 1.4em; height: 1.4em; vertical-align: -.35em; }
+
+/* ================= Carta ampliada (mantener presionado) ================= */
+.cr-carta { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.amp { position: fixed; inset: 0; z-index: 9999; pointer-events: none; display: flex; align-items: center; justify-content: center; gap: 3vw; padding: 3vh 3vw;
+  background: radial-gradient(circle at 40% 50%, rgba(20, 27, 61, .7), rgba(5, 8, 22, .9)); backdrop-filter: blur(4px); animation: aparece .15s; font-family: 'Nunito', sans-serif; }
+.amp-carta { width: min(360px, 34vw, 52vh); animation: ampEntra .22s cubic-bezier(.3, 1.4, .5, 1); filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .6)); }
+.amp-carta .cr-carta-caja { width: 100% !important; }
+@keyframes ampEntra { from { transform: scale(.6) rotate(-4deg); opacity: 0; } }
+.amp-info { width: min(460px, 44vw); max-height: 92vh; overflow: hidden; background: linear-gradient(170deg, #1d2760, #10163a 75%); color: #fbf4e4; border-radius: 24px; padding: 20px 22px;
+  box-shadow: 0 0 0 4px var(--fc), 0 20px 50px rgba(0, 0, 0, .6); animation: ampEntra .25s .04s cubic-bezier(.3, 1.4, .5, 1) both; }
+.amp-cab { display: flex; align-items: center; gap: 12px; }
+.amp-cab > .ico { width: 54px; height: 54px; font-size: 40px; flex: 0 0 auto; }
+.amp-cab h2 { margin: 0; font-family: 'Lilita One'; font-weight: 400; font-size: clamp(20px, 3.2vh, 30px); color: #ffe27a; line-height: 1.05; }
+.amp-cab p { margin: 2px 0 0; opacity: .75; font-size: 14px; }
+.amp-tipo { display: flex; align-items: center; gap: 8px; margin: 12px 0 8px; padding: 6px 12px; border-radius: 12px; background: rgba(255, 255, 255, .08); font-weight: 800; font-size: 14px; }
+.amp-tipo .ico { width: 24px; height: 24px; font-size: 18px; flex: 0 0 auto; }
+.amp-info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.amp-info li { display: flex; gap: 10px; align-items: flex-start; background: rgba(255, 255, 255, .06); border-radius: 14px; padding: 8px 10px; }
+.amp-info li > .ico { width: 34px; height: 34px; font-size: 26px; flex: 0 0 auto; }
+.amp-info li b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #ffe27a; }
+.amp-info li span { display: block; font-size: clamp(14px, 2.1vh, 17px); line-height: 1.25; font-weight: 700; }
+.amp-frase { margin: 10px 0 0; font-style: italic; opacity: .8; font-size: 14px; }
+.amp-ayuda { margin: 10px 0 0; font-size: 12px; opacity: .5; text-align: right; }
+@media (max-aspect-ratio: 1/1) { .amp { flex-direction: column; } .amp-carta { width: min(300px, 40vh); } .amp-info { width: min(460px, 92vw); } }

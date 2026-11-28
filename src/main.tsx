@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { Galeria } from './components/Galeria';
+import { Ampliada } from './components/Ampliada';
 import '@fontsource/lilita-one';
 import '@fontsource/nunito/400.css';
 import '@fontsource/nunito/600.css';
@@ -12,5 +14,7 @@ import './camino.css';
 import './estilo.css';
 import './campo.css';
 import './sala.css';
+import './cartas.css';
 
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+const galeria = new URLSearchParams(location.search).has('galeria');
+createRoot(document.getElementById('root')!).render(<StrictMode>{galeria ? <Galeria /> : <App />}<Ampliada /></StrictMode>);

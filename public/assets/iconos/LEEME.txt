@@ -1,0 +1,5 @@
+Pon aquí las 3 hojas de íconos (ver PROMPTS.md, sección 8):
+  iconos-efectos.webp
+  iconos-reglas.webp
+  iconos-regiones.webp
+Mientras falte una, el juego usa símbolos provisionales.

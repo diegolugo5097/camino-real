@@ -1,5 +1,6 @@
 // Tutorial de ingreso: un recorrido por la mesa real, resaltando cada zona con una explicación corta.
 import { useEffect, useLayoutEffect, useState } from 'react';
+import { Carta } from './Carta';
 
 const CLAVE = 'camino-real:tutorial';
 /** El tutorial sale solo la primera vez (o cuando se entra desde «Tutorial» en el inicio). */
@@ -7,10 +8,39 @@ export const tutorialPendiente = () => { try { return localStorage.getItem(CLAVE
 export const pedirTutorial = () => { try { localStorage.removeItem(CLAVE); } catch { /* */ } };
 const marcarVisto = () => { try { localStorage.setItem(CLAVE, 'visto'); } catch { /* */ } };
 
-interface Paso { zona?: string; titulo: string; texto: React.ReactNode }
+interface Paso { zona?: string; titulo: string; texto: React.ReactNode; ancho?: number }
+
+/** Diagrama de las partes de una carta, con números sobre una carta de ejemplo. */
+const PARTES: [number, string, string, React.CSSProperties][] = [
+  [1, 'Nombre', 'Cómo se llama la carta.', { left: '50%', top: '5%' }],
+  [2, 'Emblema de la región', 'De qué región es. Dos cartas de la misma región activan el aliado.', { left: '8%', top: '5%' }],
+  [3, 'Costo', 'El oro que cuesta comprarla en el mercado.', { left: '91%', top: '5%' }],
+  [4, 'Ilustración', 'El mito, animal, comida o costumbre de la carta.', { left: '50%', top: '38%' }],
+  [5, 'Tipo y región', 'Acción u objeto (se juegan y se descartan) o campeón (se queda en la mesa).', { left: '50%', top: '69%' }],
+  [6, 'Efecto principal', 'Lo que ganas al jugarla. En los campeones, al usarlos una vez por turno.', { left: '42%', top: '79%' }],
+  [7, 'Aliado', 'Efecto extra si tienes en juego otra carta de la misma región.', { left: '8%', top: '91%' }],
+  [8, 'Defensa', 'Solo campeones: el combate que cuesta derribarlo. Dorado si tiene guardia.', { left: '89%', top: '90%' }],
+];
+function PartesCarta() {
+  return (
+    <div className="tut-partes">
+      <div className="tut-partes-carta">
+        <Carta id="condor" w={250} />
+        {PARTES.map(([n, , , pos]) => <span key={n} className="tut-num" style={pos}>{n}</span>)}
+      </div>
+      <ol className="tut-partes-lista">
+        {PARTES.map(([n, t, txt]) => <li key={n}><span className="tut-num chico">{n}</span><div><b>{t}</b> {txt}</div></li>)}
+        <li className="extra">También pueden traer <b>sacrificio</b>, y disparadores como <b>al entrar</b>, <b>al descartarla</b>, <b>al caer</b> o <b>al comprarla</b>, con su etiqueta de color.</li>
+      </ol>
+    </div>
+  );
+}
+
 const PASOS: Paso[] = [
   { titulo: '¡Bienvenido al Camino Real!', texto: <>Cada jugador representa una región de Colombia. Todos empiezan con <b>50 de vida</b>. Gana el último arriero que quede en pie. Te mostramos la mesa en un minuto.</> },
   { zona: 'mano', titulo: 'Tu mano', texto: <>Cada turno tienes 5 cartas. <b>Tócalas para jugarlas</b>: te dan oro, combate, vida y otros efectos. También puedes usar «Jugar todo».</> },
+  { zona: 'mano', titulo: 'Mira cualquier carta en grande', texto: <><b>Mantén presionada una carta</b> (con el dedo o con el clic sostenido) y se abre en grande con la <b>explicación completa</b> de lo que hace. Al soltar se cierra y la carta <b>no se juega</b>. Sirve con todas: las de tu mano, el mercado, los campeones y el descarte.</> },
+  { titulo: 'Las partes de una carta', ancho: 820, texto: <PartesCarta /> },
   { zona: 'recursos', titulo: 'Oro y combate', texto: <>El <b>oro</b> sirve para comprar cartas. El <b>combate</b> sirve para atacar. Lo que no gastes se pierde al terminar el turno.</> },
   { zona: 'mercado', titulo: 'El Mercado del Camino', texto: <>Compra cartas con tu oro: van a tu descarte y salen más adelante, así tu mazo se vuelve más fuerte. La <b>primera carta de tu región</b> en cada turno cuesta 1 oro menos.</> },
   { zona: 'agua', titulo: 'Aguardiente: la carta comodín', texto: <>
@@ -52,8 +82,8 @@ export function Tutorial({ onCerrar, raiz }: { onCerrar: () => void; raiz: React
   const cerrar = () => { marcarVisto(); onCerrar(); };
   const W = raiz.current?.offsetWidth ?? 1920, H = raiz.current?.offsetHeight ?? 1080;
   // La burbuja va debajo de la zona si hay espacio, si no encima; centrada si no hay zona
-  const bw = 560;
-  let pos: React.CSSProperties = { left: (W - bw) / 2, top: H / 2 - 160 };
+  const bw = paso.ancho ?? 560;
+  let pos: React.CSSProperties = { left: (W - bw) / 2, top: paso.ancho ? 90 : H / 2 - 160 };
   if (caja) {
     const abajo = caja.y + caja.h + 260 < H;
     const left = Math.max(16, Math.min(W - bw - 16, caja.x + caja.w / 2 - bw / 2));

@@ -16,7 +16,8 @@ El juego encuentra cada imagen solo por su nombre. Mientras no exista, muestra l
 | Dorso de las cartas | 1 |
 | Hojas de efectos | 4 |
 | **Total (ya entregadas)** | **100** |
-| Expansión: cartas con disparadores + Arrieros (sección 7) | 31 |
+| Expansión: cartas con disparadores + Arrieros (sección 7) | 31 (los 11 Arrieros ya llegaron) |
+| Íconos del juego: 3 hojas de 16 (sección 8) | 3 |
 
 ## Antes de empezar (en cada chat de ChatGPT)
 
@@ -275,3 +276,49 @@ Son los mismos personajes de **Arrieros y Cuchillos**, redibujados en el estilo 
 | `cartas/a-herminia` | Doña Herminia, comadrona | Con su pañolón y un maletín de partera, cuidando a una familia frente a una casa campesina. |
 | `cartas/a-evaristo` | Don Evaristo, culebrero | En la plaza del pueblo con una culebra al cuello, frascos de "remedios" y la gente mirando. |
 | `cartas/a-rosalba` | Doña Rosalba, cantinera | Detrás del mostrador de una cantina con botellas de aguardiente y una vitrola, sonriendo pícara. |
+
+
+## 8. Íconos del juego (3 hojas de 4×4)
+
+Son **3 imágenes**. Cada una es una cuadrícula de **4 columnas × 4 filas** con 16 íconos. El juego las recorta solo.
+Guárdalas como `public/assets/iconos/iconos-efectos.webp`, `iconos-reglas.webp` e `iconos-regiones.webp`. Si la tienes en PNG, conviértela a WebP **sin perder la transparencia**.
+Mientras falte una hoja, el juego usa un símbolo provisional.
+
+**Prompt base (pégalo antes de cada hoja):**
+```
+Hoja de íconos para un juego de cartas, cuadrícula EXACTA de 4 columnas por 4 filas, 16 íconos del mismo tamaño,
+cada uno centrado en su celda con margen, imagen cuadrada 1024x1024, FONDO TRANSPARENTE PNG.
+Estilo: íconos de juego vectoriales planos y gruesos, con un borde oscuro índigo (#141b3d) y un filo dorado de tumbaga,
+colores vivos, pequeños detalles de patrón de mola colombiana, legibles en tamaño pequeño, todos con el mismo grosor de línea
+y la misma iluminación. Sin texto, sin letras, sin números, sin líneas de cuadrícula visibles.
+Orden de izquierda a derecha y de arriba abajo:
+```
+
+### `iconos/iconos-efectos`
+| Fila | Columna 1 | Columna 2 | Columna 3 | Columna 4 |
+|---|---|---|---|---|
+| 1 | **oro**: moneda de oro precolombina con un sol grabado | **combate**: machete con mango de madera, inclinado | **vida**: corazón rojo brillante con un pequeño patrón de mola | **robar**: carta boca abajo saliendo de un mazo con una flecha |
+| 2 | **desterrar**: carta que se deshace en mariposas moradas | **derribar**: escudo partido con una grieta | **preparar**: flecha circular verde (volver a usar) | **al tope**: carta con una flecha que sube encima de un mazo |
+| 3 | **gratis**: carta con un lazo de regalo dorado | **ciclar**: dos cartas con flechas que se cruzan | **rescatar**: mano que saca una carta de una pila | **rival descarta**: mano abierta soltando una carta |
+| 4 | **todos descartan**: dos manos soltando cartas | **daño a cada rival**: tres llamas pequeñas en abanico | **drenar**: gota roja que pasa de un corazón a otro | **por campeón**: figurita con corona y tres figuritas pequeñas detrás |
+
+### `iconos/iconos-reglas`
+| Fila | Columna 1 | Columna 2 | Columna 3 | Columna 4 |
+|---|---|---|---|---|
+| 1 | **elegir**: dos caminos que se separan con flechas | **descartar**: carta cayendo hacia abajo con una flecha | **defensa**: escudo de plata simple | **guardia**: escudo dorado grande con ribete de mola |
+| 2 | **usar campeón**: flecha circular girando alrededor de una estrella | **sacrificio**: vela encendida con una cruz pequeña | **destino**: estrella dorada de ocho puntas brillando | **costo**: moneda de oro vacía, lisa (para poner un número encima) |
+| 3 | **acción**: rayo morado | **objeto**: mochila/carriel arriero | **campeón**: corona dorada | **mazo**: pila de cartas con el dorso |
+| 4 | **al entrar**: bandera clavada en el suelo | **al descartarla**: carta con chispas moradas cayendo | **al caer**: calavera de azúcar mexicana-colombiana sencilla y amable | **al comprarla**: bolsa de monedas con un brillo |
+
+### `iconos/iconos-regiones`
+| Fila | Columna 1 | Columna 2 | Columna 3 | Columna 4 |
+|---|---|---|---|---|
+| 1 | **Andina**: emblema redondo dorado con montañas nevadas y un frailejón | **Caribe**: emblema redondo azul con sol y olas | **Pacífica**: emblema redondo morado con luna y marimba | **Orinoquía**: emblema redondo rojo con caballo llanero galopando |
+| 2 | **Amazonía**: emblema redondo verde con hoja de victoria regia | **Arrieros**: emblema redondo café con sombrero aguadeño y mula | **descarte**: pila de cartas con flecha circular | **aliado**: dos manos que se dan un apretón |
+| 3 | **mercado**: toldo de mercado de colores | **aguardiente**: botella de aguardiente con copita | **ataque**: dos machetes cruzados | **ronda**: reloj de arena |
+| 4 | **ganador**: corona con laurel | **guardado**: cofre de madera cerrado con brillo | **ver**: ojo con pestañas de mola | **escudo roto**: escudo partido en dos pedazos |
+
+**Consejos:**
+- Si ChatGPT no respeta la cuadrícula, pídele: «cuadrícula exacta 4×4, cada ícono centrado en su celda de 256×256 px, que ningún ícono toque el borde de su celda».
+- Si salen números o letras, repítele «sin texto ni números».
+- Los 6 emblemas de región (hoja 3) también se usan en el círculo de cada carta, así que conviene que se lean bien a tamaño pequeño.

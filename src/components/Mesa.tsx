@@ -7,6 +7,7 @@ import { SalaInfo, Mensaje } from '../net/red';
 import { Carta, Img } from './Carta';
 import { ControlSonido, Chat } from './Controles';
 import { Tutorial, tutorialPendiente } from './Tutorial';
+import { Ico } from './Iconos';
 
 /** Fondos de mesa (vista desde arriba). Si la imagen no existe todavía, queda la textura de madera. */
 // Un fondo por región: cada jugador ve la mesa de la región que eligió.
@@ -150,8 +151,8 @@ function Proyectil({ r }: { r: Rayo }) {
 }
 
 // ---------------- panel y campo de un rival ----------------
-function PanelRival({ s, q, poder, apuntando, hover, onBlanco, onVer, fxs, nuevos, maxVer }: {
-  s: GameState; q: Player; maxVer: number; poder: number; apuntando: boolean; hover: string | null; onBlanco: (b: string) => void; onVer: (id: string) => void; fxs: React.ReactNode; nuevos: Set<number>;
+function PanelRival({ s, q, poder, apuntando, hover, onBlanco, onVer, fxs, nuevos, maxVer, onPila }: {
+  s: GameState; q: Player; maxVer: number; onPila: (q: Player) => void; poder: number; apuntando: boolean; hover: string | null; onBlanco: (b: string) => void; onVer: (id: string) => void; fxs: React.ReactNode; nuevos: Set<number>;
 }) {
   const { nodos, golpe } = useFlotantes(q.vida, 'vida');
   const [fx, setFx] = useState<{ id: number; fila: number }[]>([]);
@@ -170,7 +171,7 @@ function PanelRival({ s, q, poder, apuntando, hover, onBlanco, onVer, fxs, nuevo
             <div className="cr-nombre-j">{q.nombre}{q.ia && <small> IA</small>}{q.conectado === false && !q.ia && <small className="err-txt"> desconectado</small>}</div>
             <div className="cr-rol">{personaje(q.personaje).nombre}</div>
             <div className="cr-cuentas">
-              <span title="Cartas en la mano">🂠 {nMano(q)}</span><span title="Mazo">▤ {nMazo(q)}</span><span title="Descarte">⟲ {q.descarte.length}</span>
+              <span title="Cartas en la mano">🂠 {nMano(q)}</span><span title="Mazo">▤ {nMazo(q)}</span><button className="cr-ver-desc" title="Ver su descarte" onClick={e => { e.stopPropagation(); onPila(q); }}>⟲ {q.descarte.length}</button>
               {!q.destinoUsado && <span className="cr-destino-chip" title={`Destino: ${personaje(q.personaje).destino.nombre}`}>★</span>}
             </div>
           </div>
@@ -232,6 +233,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
   const libre = miTurno && !pnd;
   const t = s.turn;
   const [ver, setVer] = useState<string | null>(null);
+  const [pila, setPila] = useState<Player | null>(null); // descarte que se está mirando
   const [chatAbierto, setChatAbierto] = useState(false);
   const [tuto, setTuto] = useState(() => tutorialPendiente());
   const mapa = 'mesa-' + me.personaje;
@@ -364,7 +366,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
       {/* Rivales y sus campos */}
       <div className={`cr-rivales n${rivales.length}`} data-tut="rivales">
         {rivales.map(q => (
-          <PanelRival key={q.id} s={s} q={q} poder={poder} apuntando={apuntando} hover={hover} onBlanco={clicBlanco} onVer={setVer} fxs={fxDe(q.id)} nuevos={nuevas} maxVer={rivales.length === 1 ? 7 : rivales.length === 2 ? 5 : 3} />
+          <PanelRival key={q.id} s={s} q={q} poder={poder} apuntando={apuntando} hover={hover} onBlanco={clicBlanco} onVer={setVer} fxs={fxDe(q.id)} nuevos={nuevas} maxVer={rivales.length === 1 ? 7 : rivales.length === 2 ? 5 : 3} onPila={setPila} />
         ))}
       </div>
 
@@ -473,14 +475,14 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
 
       <section className="cr-pilas" data-tut="pilas">
         <div className="cr-pila" title="Tu mazo"><div className="cr-dorso" style={{ backgroundImage: `url(${IMG('cartas/dorso-camino')}), var(--mola)` }} /><b>{nMazo(me)}</b><small>Mazo</small></div>
-        <div className="cr-pila" title="Tu descarte">{me.descarte.length ? <Carta id={me.descarte[me.descarte.length - 1].id} w={104} compacta onClick={() => setVer(me.descarte[me.descarte.length - 1].id)} /> : <div className="cr-pila-vacia" />}<b>{me.descarte.length}</b><small>Descarte</small></div>
+        <div className="cr-pila clic" title="Ver todas las cartas de tu descarte" onClick={() => setPila(me)} role="button">{me.descarte.length ? <Carta id={me.descarte[me.descarte.length - 1].id} w={104} compacta /> : <div className="cr-pila-vacia" />}<b>{me.descarte.length}</b><small>Descarte · ver</small></div>
       </section>
 
       <section className="cr-recursos" data-tut="recursos">
-        <div className="cr-contador oro"><img src={IMG('objetos/oro')} alt="" /><b>{t.oro}</b><small>oro</small>{s.current === yo && oro.nodos}</div>
+        <div className="cr-contador oro"><Ico id="oro" className="cr-cont-ico" /><b>{t.oro}</b><small>oro</small>{s.current === yo && oro.nodos}</div>
         <div className={`cr-contador combate ${libre && t.combate > 0 ? 'arrastrable' : ''} ${sel.includes(-1) ? 'seleccionada' : ''}`} data-obj="combate" onPointerDown={presionar(-2)}
           onClick={() => { if (arrastro.current || !libre || t.combate <= 0) return; if (suelto > 0) alternar(-1); }} title={libre && t.combate > 0 ? 'Arrastra desde aquí para atacar con todo tu combate' : undefined}>
-          <img src={IMG('objetos/machete')} alt="" /><b>{t.combate}</b><small>combate</small>{s.current === yo && comb.nodos}
+          <Ico id="combate" className="cr-cont-ico" /><b>{t.combate}</b><small>combate</small>{s.current === yo && comb.nodos}
           {libre && suelto > 0 && <span className={`cr-atk ${sel.includes(-1) ? 'sel' : ''}`}>⚔ {suelto}</span>}
         </div>
         {miTurno ? (
@@ -502,23 +504,73 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
       {golpes.map(g => <div key={g.id} className="cr-fx-pos libre" style={{ left: g.p.x, top: g.p.y }}><Fx atlas="impactos" fila={g.fila} alto={240} onFin={() => setGolpes(l => l.filter(x => x.id !== g.id))} /></div>)}
       {apunta && <div className="cr-apunta-aviso">{apunta.modo === 'clic' ? 'Toca un rival o un campeón para atacarlo · toca fuera para cancelar' : 'Suelta sobre un rival o un campeón'}</div>}
 
-      {pnd && pnd.player === yo && (
-        <div className="cr-decision" role="dialog" aria-label={pnd.title}>
-          <div className="cr-decision-caja">
-            <h2>{pnd.title}</h2>
-            {pnd.text && <p>{pnd.text}</p>}
-            <div className="cr-opciones">
-              {pnd.options.map(o => (
-                <button key={o.id} className={`cr-opcion ${o.cartaId ? 'con-carta' : ''} ${o.id === 'no' ? 'salida' : ''}`} onClick={() => hacer({ t: 'choose', id: o.id })}>
-                  {o.cartaId ? <Carta id={o.cartaId} w={130} /> : o.img ? <img src={IMG(o.img)} alt="" /> : null}
-                  <span><b>{o.label}</b>{o.detail && <small>{o.detail}</small>}</span>
-                </button>
-              ))}
+      {pnd && pnd.player === yo && (() => {
+        const conCarta = pnd.options.filter(o => o.cartaId);
+        const otras = pnd.options.filter(o => !o.cartaId && o.id !== 'no');
+        const salida = pnd.options.find(o => o.id === 'no');
+        return (
+          <div className="cr-decision" role="dialog" aria-label={pnd.title}>
+            <div className={`cr-decision-caja ${conCarta.length ? 'con-cartas' : ''}`}>
+              <h2>{pnd.title}</h2>
+              {pnd.text && <p className="cr-dec-texto">{pnd.text}</p>}
+              {conCarta.length > 0 && (
+                <div className="cr-dec-cartas">
+                  {conCarta.map((o, k) => {
+                    const trig = !!carta(o.cartaId!)?.alDescartar && (pnd.kind === 'descartar' || pnd.kind === 'cicla');
+                    return (
+                      <button key={o.id} className={`cr-dec-carta ${trig ? 'trig' : ''}`} style={{ ['--k' as string]: k }} onClick={() => hacer({ t: 'choose', id: o.id })}>
+                        <Carta id={o.cartaId!} w={168} />
+                        {trig && <span className="cr-dec-trig"><Ico id="al-descartar" /> Se activa al descartarla</span>}
+                        {o.detail && !trig && <small>{o.detail}</small>}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {otras.length > 0 && (
+                <div className="cr-opciones">
+                  {otras.map(o => (
+                    <button key={o.id} className="cr-opcion" onClick={() => hacer({ t: 'choose', id: o.id })}>
+                      {o.img ? <img src={IMG(o.img)} alt="" /> : null}
+                      <span><b>{o.label}</b>{o.detail && <small>{o.detail}</small>}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {salida && <button className="cr-dec-salida" onClick={() => hacer({ t: 'choose', id: 'no' })}>{salida.label}</button>}
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
       {pnd && pnd.player !== yo && <div className="cr-decide-otro">{s.players[pnd.player].nombre}: {pnd.title}</div>}
+
+      {pila && (() => {
+        const q = s.players[pila.id];
+        const grupos: { id: string; n: number }[] = [];
+        [...q.descarte].reverse().forEach(c => { const g = grupos.find(x => x.id === c.id); if (g) g.n++; else grupos.push({ id: c.id, n: 1 }); });
+        return (
+          <div className="cr-visor" onClick={() => setPila(null)}>
+            <div className="cr-visor-caja" onClick={e => e.stopPropagation()} style={{ ['--c' as string]: q.color }}>
+              <div className="cr-visor-cab">
+                <Ico id="descarte" className="cr-visor-ico" />
+                <div><h2>{q.id === yo ? 'Tu descarte' : `Descarte de ${q.nombre}`}</h2>
+                  <p>{q.descarte.length} carta{q.descarte.length === 1 ? '' : 's'} · las más recientes primero · vuelven a tu mazo cuando se acaba</p></div>
+                <button className="cr-visor-x" onClick={() => setPila(null)} aria-label="Cerrar">✕</button>
+              </div>
+              {grupos.length ? (
+                <div className="cr-visor-grid">
+                  {grupos.map(g => (
+                    <div key={g.id} className="cr-visor-carta">
+                      <Carta id={g.id} w={170} onClick={() => setVer(g.id)} />
+                      {g.n > 1 && <span className="cr-visor-n">×{g.n}</span>}
+                    </div>
+                  ))}
+                </div>
+              ) : <p className="cr-visor-vacio">Todavía no hay cartas en el descarte.</p>}
+            </div>
+          </div>
+        );
+      })()}
 
       {ver && <div className="cr-zoom" onClick={() => setVer(null)}><Carta id={ver} w={380} /><p>{carta(ver).frase ?? ''}</p></div>}
 

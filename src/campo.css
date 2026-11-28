@@ -34,7 +34,7 @@
 .cr-mesa .cr-juego-cartas { justify-content: flex-start; min-height: 0; gap: 8px; }
 
 /* Abajo: mano más baja (se levanta al pasar), retrato, pilas y recursos */
-.cr-mesa .cr-mano { left: 410px; right: 590px; bottom: -34px; }
+.cr-mesa .cr-mano { left: 410px; right: 590px; bottom: 6px; }
 .cr-mesa .cr-mano-carta:hover { transform: translateY(-70px) scale(1.14); }
 .cr-mesa .cr-pilas { right: 286px; }
 .cr-mesa .cr-recursos { right: 14px; bottom: 14px; }
@@ -128,3 +128,15 @@
 .cr-mesa img { -webkit-user-drag: none; user-select: none; }
 
 .tut-p { margin: 0 0 8px; } .tut-nota { font-size: 14px; opacity: .75; margin: 8px 0 0; }
+/* Tutorial: partes de la carta */
+.tut-partes { display: flex; gap: 22px; align-items: flex-start; }
+.tut-partes-carta { position: relative; flex: 0 0 auto; }
+.tut-num { position: absolute; transform: translate(-50%, -50%); z-index: 10; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: #e8483a; color: #fff; font-family: 'Lilita One'; font-size: 17px; box-shadow: 0 0 0 3px #fff, 0 3px 6px rgba(0, 0, 0, .5); animation: latido 1.6s infinite; }
+.tut-num.chico { position: static; transform: none; width: 24px; height: 24px; font-size: 14px; flex: 0 0 auto; animation: none; box-shadow: 0 0 0 2px #fff; }
+.tut-partes-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 15px; line-height: 1.3; }
+.tut-partes-lista li { display: flex; gap: 8px; align-items: flex-start; }
+.tut-partes-lista li.extra { margin-top: 4px; font-size: 14px; opacity: .85; }
+.tut-partes-lista { flex: 1; min-width: 0; }
+.tut-partes-lista li.extra { display: block; }
+.tut-partes-lista li > div { min-width: 0; }
