@@ -443,6 +443,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
                 onClick={() => { if (arrastro.current) return; if (libre && !x.usado) hacer({ t: 'usar', uid: x.c.uid }); else if (atk) alternar(x.c.uid); else setVer(x.c.id); }}
                 titulo={libre && !x.usado ? `Usar ${def(x.c).nombre}: ${textoEf(def(x.c).ef)}` : undefined}><ChipAtk u={x.c.uid} /></Carta>
               {libre && !x.usado && <span className="cr-usar-chip">↻ Usar</span>}
+              {libre && x.usado && (t.preparar ?? 0) > 0 && <button className="cr-preparar-chip" onClick={e => { e.stopPropagation(); hacer({ t: 'preparar', uid: x.c.uid }); }} title="Este campeón se puede usar otra vez">↻ Preparar</button>}
               {nuevas.has(x.c.uid) && <Aterriza color={colorDe(x.c.id)} fuerte guardia={def(x.c).guardia} />}
             </div>
           );
@@ -490,6 +491,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
             {t.combate > 0 && <button className="btn rojo" disabled={!libre} onClick={() => empezarApuntar(sel, 'clic')}>⚔ {sel.length ? `Atacar con ${poder}` : `Atacar (${t.combate})`}</button>}
             <button className="btn" disabled={!libre || !simples} onClick={() => hacer({ t: 'jugarTodo' })}>Jugar todo</button>
             <button className="btn rojo grande" disabled={!libre} onClick={() => hacer({ t: 'fin' })}>Terminar turno</button>
+            {(t.preparar ?? 0) > 0 && <div className="cr-ayuda preparar">↻ Tienes {t.preparar} preparar: toca «Preparar» sobre un campeón usado cuando quieras</div>}
             {t.combate > 0 && <div className="cr-ayuda">{sel.length ? 'Arrastra hacia un rival o un campeón' : 'Toca tus cartas con ⚔ para elegir con cuáles atacar, o arrastra desde el combate'}</div>}
           </div>
         ) : <div className="cr-espera">{me.eliminado ? 'Quedaste fuera: sigue mirando' : `Juega ${actual.nombre}…`}</div>}

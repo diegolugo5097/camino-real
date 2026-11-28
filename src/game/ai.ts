@@ -41,6 +41,11 @@ export function aiAction(s: GameState): Action | null {
   // 2. Usar campeones
   const libre = p.campeones.find(x => !x.usado);
   if (libre) return { t: 'usar', uid: libre.c.uid };
+  // Preparar: el campeón usado más valioso vuelve a estar listo
+  if ((t.preparar ?? 0) > 0) {
+    const mejor = p.campeones.filter(x => x.usado).sort((a, b) => valorCarta(def(b.c)) - valorCarta(def(a.c)))[0];
+    if (mejor) return { t: 'preparar', uid: mejor.c.uid };
+  }
   // 3. Destino: cuando conviene (vida baja o para rematar o más adelante en la partida)
   if (!p.destinoUsado && (p.vida <= 22 || s.turnoN >= 9 || rivales(s, p.id).some(q => q.vida <= 8))) return { t: 'destino' };
   // 4. Sacrificar: aguardiente y similares si da combate útil o al final

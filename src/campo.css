@@ -140,3 +140,7 @@
 .tut-partes-lista { flex: 1; min-width: 0; }
 .tut-partes-lista li.extra { display: block; }
 .tut-partes-lista li > div { min-width: 0; }
+.cr-preparar-chip { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 7; background: #2f8a3a; color: #fff; border: 2px solid #1a0f07; border-radius: 99px;
+  padding: 4px 12px; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 3px 0 #1a0f07, 0 0 16px rgba(126, 224, 138, .8); animation: latido 1.2s infinite; white-space: nowrap; }
+.cr-preparar-chip:hover { background: #3fae4c; }
+.cr-ayuda.preparar { color: #7ee08a; }

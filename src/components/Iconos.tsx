@@ -67,7 +67,7 @@ export const LEYENDA: { grupo: string; items: [IconoId, string, string][] }[] = 
     ['robar', 'Robar', 'Tomas cartas de tu mazo a tu mano.'],
     ['desterrar', 'Desterrar', 'Sacas del juego cartas flojas de tu mano o descarte para que tu mazo quede más fuerte.'],
     ['derribar', 'Derribar', 'Quitas de la mesa un campeón rival sin pagar su defensa.'],
-    ['preparar', 'Preparar', 'Un campeón tuyo que ya usaste este turno se puede usar otra vez.'],
+    ['preparar', 'Preparar', 'Un campeón tuyo que ya usaste se puede usar otra vez. Tú eliges cuál y en qué momento del turno (botón «Preparar» sobre el campeón).'],
     ['alTope', 'Al tope del mazo', 'Tu próxima compra va encima de tu mazo: la robarás en el siguiente turno.'],
     ['gratis', 'Gratis', 'Tomas del mercado una carta del costo indicado o menos, sin pagar.'],
     ['cicla', 'Cambiar cartas', 'Descartas cartas de tu mano y robas la misma cantidad.'],

@@ -257,7 +257,7 @@ const unEf = (e: Ef): string => {
     case 'cadaRival': return `Cada rival pierde ${e.n} de vida`;
     case 'desterrar': return `Puedes desterrar ${e.n === 1 ? '1 carta' : `hasta ${e.n} cartas`} de tu ${e.de === 'mano' ? 'mano' : e.de === 'descarte' ? 'descarte' : 'mano o descarte'}`;
     case 'derribar': return 'Derriba un campeón rival';
-    case 'preparar': return 'Prepara un campeón tuyo';
+    case 'preparar': return 'Prepara un campeón tuyo (eliges cuál y cuándo)';
     case 'alTope': return 'Tu próxima compra va encima de tu mazo';
     case 'gratis': return `Toma gratis una carta de costo ${e.max} o menos`;
     case 'vidaXCampeon': return `+${e.n} vida por cada campeón tuyo`;

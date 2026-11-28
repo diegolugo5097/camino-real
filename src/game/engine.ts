@@ -21,6 +21,8 @@ export interface Opcion { id: string; label: string; detail?: string; img?: stri
 export interface Pending { kind: string; player: number; title: string; text?: string; options: Opcion[]; restante?: number; ef?: Ef; fuente?: number }
 export interface LogLine { t: string; p?: number; n?: number }
 export interface Turno { oro: number; combate: number; aliadosHechos: number[]; alTope: boolean; compras: number; descuento?: boolean;
+  /** Preparaciones pendientes: el jugador elige cuándo y a cuál campeón usado se las aplica. */
+  preparar?: number;
   /** Combate que aportó cada carta (uid) este turno; '0' = combate sin carta (Destino, lo guardado). */
   fuentes?: Record<string, number> }
 export interface GameState {
@@ -33,7 +35,8 @@ export type Action =
   | { t: 'jugar'; uid: number } | { t: 'jugarTodo' } | { t: 'usar'; uid: number } | { t: 'sacrificar'; uid: number }
   | { t: 'comprar'; slot: number } | { t: 'comprarAguardiente' }
   | { t: 'atacar'; objetivo: number; n?: number; fuentes?: number[] } | { t: 'derribarCampeon'; uid: number; fuentes?: number[] }
-  | { t: 'destino' } | { t: 'fin' } | { t: 'choose'; id: string } | { t: 'cerrarAnuncio' };
+  | { t: 'destino' } | { t: 'fin' } | { t: 'choose'; id: string } | { t: 'cerrarAnuncio' }
+  | { t: 'preparar'; uid: number };
 
 // ---------------- utilidades ----------------
 function rnd(s: GameState) { s.seed = (s.seed * 1103515245 + 12345) & 0x7fffffff; return s.seed / 0x7fffffff; }
@@ -181,12 +184,10 @@ function aplicarEf(s: GameState, p: Player, e: Ef) {
       if (ops.length) s.queue.push({ kind: 'derribar', player: p.id, title: 'Derriba un campeón rival', options: ops });
       break;
     }
-    case 'preparar': {
-      const ops = p.campeones.filter(x => x.usado).map(x => ({ id: String(x.c.uid), label: nombreC(x.c), img: def(x.c).img, cartaId: x.c.id }));
-      if (ops.length === 1) { p.campeones.find(x => String(x.c.uid) === ops[0].id)!.usado = false; log(s, `${p.nombre} prepara a ${ops[0].label}.`, p.id); }
-      else if (ops.length) s.queue.push({ kind: 'preparar', player: p.id, title: '¿Qué campeón preparas?', options: ops });
+    case 'preparar':
+      // Queda pendiente: el jugador elige cuál campeón usado preparar y cuándo, durante su turno
+      if (p.id === s.current) { s.turn.preparar = (s.turn.preparar ?? 0) + 1; log(s, `${p.nombre} puede preparar un campeón este turno (elige cuál y cuándo).`, p.id); }
       break;
-    }
     case 'alTope': s.turn.alTope = true; break;
     case 'gratis': {
       const ops = s.mercado.map((c, i) => ({ c, i })).filter(x => x.c && def(x.c).costo <= e.max).map(x => ({ id: String(x.i), label: nombreC(x.c!), detail: `costo ${def(x.c!).costo}`, img: def(x.c!).img, cartaId: x.c!.id }));
@@ -282,6 +283,13 @@ function accion(s: GameState, p: Player, a: Action): boolean {
       const simples = p.mano.filter(c => { const d = def(c); return d.tipo !== 'campeon' && d.ef.every(e => ['oro', 'combate', 'vida'].includes(e.k)); });
       if (!simples.length) return false;
       for (const c of simples) { jugarCarta(s, p, c.uid); if (s.queue.length) break; }
+      return true;
+    }
+    case 'preparar': {
+      const x = p.campeones.find(y => y.c.uid === a.uid);
+      if (!x || !x.usado || !(s.turn.preparar! > 0)) return false;
+      x.usado = false; s.turn.preparar!--;
+      log(s, `${p.nombre} prepara a ${nombreC(x.c)}: lo puede usar otra vez.`, p.id);
       return true;
     }
     case 'usar': {
