@@ -1,0 +1,153 @@
+/* ================= Sala de Camino Real (identidad propia: noche índigo, tumbaga y molas) ================= */
+.cs-sala { position: fixed; inset: 0; overflow: auto; color: #fbf4e4; font-family: 'Nunito', sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(242, 183, 5, .12), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(155, 93, 229, .18), transparent 35%),
+    repeating-linear-gradient(60deg, transparent 0 38px, rgba(255, 255, 255, .025) 38px 40px),
+    linear-gradient(160deg, #1d2760, #141b3d 55%, #0b1026);
+  display: flex; flex-direction: column; padding: 26px 26px 18px; gap: 16px; }
+.cs-franja { position: fixed; left: 0; right: 0; top: 0; height: 12px; background: var(--mola); z-index: 2; }
+.cs-sala::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 8px; background: var(--mola); opacity: .8; pointer-events: none; }
+.cs-marca { font-family: 'Lilita One'; color: #f2b705; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; }
+
+.cs-grid { display: grid; grid-template-columns: 300px 1fr; gap: 22px; flex: 1; min-height: 0; }
+
+/* Invitación */
+.cs-invita { background: rgba(255, 255, 255, .06); border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center;
+  box-shadow: inset 0 0 0 2px rgba(242, 183, 5, .35); }
+.cs-tit { font-family: 'Lilita One'; font-size: 26px; margin-top: -6px; }
+.cs-codigo { display: flex; gap: 8px; }
+.cs-codigo span { width: 54px; height: 66px; display: grid; place-items: center; font-family: 'Lilita One'; font-size: 40px; color: #141b3d;
+  background: linear-gradient(#ffe27a, #f2b705 55%, #c98a1a); border-radius: 12px; box-shadow: 0 5px 0 #8a5a0c, inset 0 2px 0 rgba(255, 255, 255, .6); transform: rotate(-2deg); }
+.cs-codigo span:nth-child(even) { transform: rotate(2deg) translateY(3px); }
+.cs-estado { font-weight: 900; font-size: 14px; } .cs-estado.ok { color: #7ee08a; } .cs-estado.mal { color: #ff8a7a; }
+.cs-qr img { width: 170px; height: 170px; border-radius: 16px; padding: 8px; background: #fbf4e4; box-shadow: 0 0 0 4px #f2b705, 0 10px 24px rgba(0, 0, 0, .4); }
+.cs-qr p { margin: 10px 0 4px; font-size: 14px; opacity: .85; }
+.cs-enlace { font-weight: 900; font-size: 13px; word-break: break-all; color: #f2b705; }
+.cs-qr .cs-tip { font-size: 12px; opacity: .6; }
+
+/* Centro */
+.cs-centro { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.cs-cab h1 { font-family: 'Lilita One'; font-weight: 400; font-size: 40px; margin: 0; line-height: 1.05; text-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.cs-cab p { margin: 4px 0 0; opacity: .85; font-size: 16px; } .cs-cab b { color: #f2b705; }
+.cs-n { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; }
+.cs-n button { width: 44px; height: 40px; border-radius: 12px; border: 0; font-family: 'Lilita One'; font-size: 20px; background: rgba(255, 255, 255, .1); color: #fbf4e4; cursor: pointer; }
+.cs-n button.on { background: #f2b705; color: #141b3d; }
+
+/* Puestos: siempre en una sola fila */
+.cs-puestos { display: grid; grid-template-columns: repeat(var(--np, 4), minmax(0, 1fr)); gap: 14px; }
+.cs-puestos.n2 { --np: 2; } .cs-puestos.n3 { --np: 3; } .cs-puestos.n4 { --np: 4; }
+.cs-puesto { --rc: #3a4580; --rcl: #c9cff5; position: relative; border-radius: 22px 22px 60px 60px; padding: 18px 12px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 85%, #000) 0%, color-mix(in srgb, var(--rc) 45%, #0b1026) 100%);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .18), 0 10px 24px rgba(0, 0, 0, .35); min-height: 270px; transition: transform .2s; }
+.cs-puesto::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 22px 22px 0 0; background: var(--mola); opacity: .9; }
+.cs-puesto.vacio { background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .14); border: 0; }
+.cs-puesto.vacio::before { opacity: .25; }
+.cs-puesto.yo { box-shadow: inset 0 0 0 3px #f2b705, 0 0 0 4px rgba(242, 183, 5, .35), 0 12px 28px rgba(0, 0, 0, .45); transform: translateY(-4px); }
+.cs-num { position: absolute; top: 16px; left: 14px; font-family: 'Lilita One'; font-size: 18px; opacity: .55; }
+.cs-medallon { width: 104px; height: 104px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; margin-top: 6px;
+  background: radial-gradient(circle at 50% 35%, var(--rcl), color-mix(in srgb, var(--rc) 60%, #000)); box-shadow: 0 0 0 4px #fbf4e4, 0 0 0 8px var(--rc), 0 8px 18px rgba(0, 0, 0, .4); }
+.cs-medallon img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.cs-medallon span { font-family: 'Lilita One'; font-size: 46px; color: rgba(255, 255, 255, .55); }
+.cs-puesto.vacio .cs-medallon { background: rgba(255, 255, 255, .06); box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); border: 3px dashed rgba(255, 255, 255, .25); }
+.cs-nombre { font-family: 'Lilita One'; font-size: 22px; margin-top: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-chips { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; min-height: 20px; }
+.cs-chips i { font-style: normal; font-size: 11px; font-weight: 900; text-transform: uppercase; background: rgba(0, 0, 0, .3); padding: 2px 8px; border-radius: 99px; }
+.cs-chips i.tu { background: #f2b705; color: #141b3d; } .cs-chips i.ok { color: #7ee08a; } .cs-chips i.mal { color: #ff8a7a; }
+.cs-region { font-size: 14px; font-weight: 800; opacity: .9; } .cs-puesto.vacio .cs-region { font-style: italic; font-weight: 600; opacity: .55; }
+.cs-link { background: none; border: 0; color: #f2b705; text-decoration: underline; font-weight: 800; cursor: pointer; font-size: 13px; }
+.cs-toggle { display: flex; background: rgba(0, 0, 0, .35); border-radius: 99px; padding: 4px; margin-top: auto; width: 100%; max-width: 220px; }
+.cs-toggle button { flex: 1; border: 0; background: none; color: #fbf4e4; font-weight: 900; font-size: 14px; padding: 7px 0; border-radius: 99px; cursor: pointer; }
+.cs-toggle button.on { background: #f2b705; color: #141b3d; box-shadow: 0 2px 0 #8a5a0c; }
+
+/* Elegir región */
+.cs-elegir h2 { font-family: 'Lilita One'; font-weight: 400; font-size: 28px; margin: 4px 0 0; color: #f2b705; }
+.cs-elegir p { margin: 2px 0 10px; opacity: .8; }
+.cs-regiones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.cs-reg { position: relative; border: 0; cursor: pointer; color: #fbf4e4; text-align: center; padding: 14px 10px 12px; border-radius: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 75%, #000), color-mix(in srgb, var(--rc) 35%, #0b1026)); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .15); transition: transform .15s, box-shadow .15s; font-family: inherit; }
+.cs-reg:hover:not(:disabled) { transform: translateY(-5px); box-shadow: inset 0 0 0 3px #f2b705, 0 12px 26px rgba(0, 0, 0, .45); }
+.cs-reg-img { width: 92px; height: 92px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px #fbf4e4, 0 0 0 7px var(--rc); background: var(--rcl); margin-bottom: 6px; }
+.cs-reg-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.cs-reg b { font-family: 'Lilita One'; font-weight: 400; font-size: 20px; }
+.cs-reg small { font-size: 12px; opacity: .8; line-height: 1.2; }
+.cs-reg em { font-style: normal; font-size: 12px; font-weight: 900; color: #ffe27a; }
+.cs-reg.tomada { opacity: .45; cursor: not-allowed; }
+.cs-reg-tomada { position: absolute; left: 10px; right: 10px; top: 46%; background: #0b1026; border-radius: 10px; font-weight: 900; font-size: 13px; padding: 4px; }
+.cs-mi-region { border-radius: 18px; padding: 12px 18px; background: color-mix(in srgb, var(--rc) 30%, transparent); box-shadow: inset 0 0 0 2px var(--rc); display: flex; flex-direction: column; gap: 2px; }
+.cs-mi-region b { font-family: 'Lilita One'; font-weight: 400; font-size: 22px; } .cs-mi-region span { opacity: .85; font-size: 14px; }
+
+/* Pie */
+.cs-pie { display: grid; grid-template-columns: 1fr 320px; gap: 22px; align-items: stretch; }
+.cs-chat { background: rgba(255, 255, 255, .06); border-radius: 20px; padding: 8px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .12); min-height: 130px; color: #fbf4e4; }
+.cs-chat input { background: rgba(255, 255, 255, .92); }
+.cs-acciones { display: flex; flex-direction: column; gap: 10px; justify-content: flex-end; }
+.cs-btn { border: 0; cursor: pointer; font-family: 'Lilita One'; font-size: 18px; padding: 11px 18px; border-radius: 16px; color: #141b3d; background: #fbf4e4; box-shadow: 0 4px 0 #8f86a8; }
+.cs-btn.claro { background: rgba(255, 255, 255, .12); color: #fbf4e4; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .25); }
+.cs-btn.grande { font-size: 24px; padding: 16px 20px; background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .2); }
+.cs-btn.grande.listo { color: #141b3d; background: linear-gradient(#ffe27a, #f2b705 60%, #d99a10); box-shadow: 0 6px 0 #8a5a0c, 0 0 30px rgba(242, 183, 5, .45); animation: latido 1.6s infinite; }
+.cs-btn:disabled { cursor: not-allowed; animation: none !important; }
+.cs-btn.grande:disabled { background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .15); }
+.cs-espera { opacity: .8; text-align: center; }
+
+/* Crear / unirse */
+.cs-entrar { align-items: center; justify-content: center; }
+.cs-tarjeta { width: min(560px, 100%); background: rgba(255, 255, 255, .07); border-radius: 28px; padding: 26px 28px; box-shadow: inset 0 0 0 2px rgba(242, 183, 5, .4), 0 20px 50px rgba(0, 0, 0, .45); display: flex; flex-direction: column; gap: 12px; }
+.cs-tarjeta h1 { font-family: 'Lilita One'; font-weight: 400; font-size: 38px; margin: 0; }
+.cs-tarjeta .nota { color: rgba(251, 244, 228, .8); }
+.cs-tarjeta .campo { color: #f2b705; font-weight: 900; }
+.cs-tarjeta .campo input, .cs-tarjeta .input-codigo { background: #fbf4e4; color: #141b3d; border: 0; border-radius: 14px; box-shadow: 0 0 0 3px #f2b705; }
+.cs-tarjeta .red-op { background: rgba(0, 0, 0, .2); border: 0; border-radius: 18px; color: #fbf4e4; }
+.cs-tarjeta .red-op h3 { color: #f2b705; }
+.cs-tarjeta .config-acciones { justify-content: flex-start; }
+
+@media (max-width: 1100px) {
+  .cs-grid { grid-template-columns: 1fr; }
+  .cs-invita { flex-direction: row; flex-wrap: wrap; justify-content: center; text-align: left; }
+  .cs-regiones { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+@media (max-width: 760px), (max-height: 520px) {
+  .cs-sala { padding: 18px 12px 12px; }
+  .cs-puesto { min-height: 0; padding: 14px 6px; border-radius: 18px 18px 40px 40px; }
+  .cs-medallon { width: 64px; height: 64px; } .cs-nombre { font-size: 16px; } .cs-region { font-size: 12px; }
+  .cs-toggle button { font-size: 12px; padding: 5px 0; }
+  .cs-pie { grid-template-columns: 1fr; }
+  .cs-cab h1 { font-size: 28px; }
+  .cs-qr img { width: 110px; height: 110px; }
+}
+.cs-chat .chat { background: transparent !important; border: 0 !important; box-shadow: none !important; height: 100%; display: flex; flex-direction: column; }
+.cs-chat .chat-lista { background: transparent !important; color: #fbf4e4; flex: 1; min-height: 60px; max-height: 120px; }
+.cs-chat .chat-lista .nota { color: rgba(251, 244, 228, .55); font-style: italic; }
+.cs-chat .chat-form { background: transparent !important; border: 0 !important; }
+.cs-chat .chat-form input { background: rgba(255, 255, 255, .1) !important; color: #fbf4e4 !important; border: 0 !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .2); border-radius: 12px; }
+.cs-chat .chat-form input::placeholder { color: rgba(251, 244, 228, .5); }
+.cs-chat .chat-form button { background: #f2b705 !important; color: #141b3d !important; border: 0 !important; border-radius: 12px; font-family: 'Lilita One'; }
+.cs-grid { flex: 1 0 auto; min-height: auto; }
+.cs-pie { flex: 0 0 auto; }
+@media (max-width: 1100px) {
+  .cs-invita { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "marca codigo qr" "tit estado qr" "comp comp qr"; align-items: center; text-align: left; gap: 6px 14px; padding: 14px 18px; }
+  .cs-invita .cs-marca { grid-area: marca; } .cs-invita .cs-tit { grid-area: tit; margin: 0; font-size: 20px; }
+  .cs-invita .cs-codigo { grid-area: codigo; } .cs-invita .cs-estado { grid-area: estado; }
+  .cs-invita .cs-qr { grid-area: qr; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 260px; }
+  .cs-invita .cs-qr .cs-tip { display: none; }
+  .cs-invita > .cs-btn { grid-area: comp; justify-self: start; }
+}
+@media (max-width: 760px), (max-height: 520px) {
+  .cs-codigo span { width: 40px; height: 48px; font-size: 28px; }
+  .cs-invita .cs-qr p { display: none; }
+  .cs-qr img { width: 96px; height: 96px; padding: 5px; }
+  .cs-enlace { font-size: 11px; }
+}
+
+/* Poderes de la región */
+.cs-rol { font-weight: 900; color: #ffe27a; opacity: 1 !important; }
+.cs-poderes { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 6px; text-align: left; }
+.cs-poderes > div { background: rgba(0, 0, 0, .28); border-radius: 12px; padding: 6px 9px; font-size: 12.5px; line-height: 1.3; }
+.cs-poderes span { display: block; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; color: var(--rcl, #ffe27a); opacity: .9; }
+.cs-poderes b { display: block; font-family: 'Lilita One'; font-weight: 400; font-size: 15px; }
+.cs-poderes .destino { background: rgba(242, 183, 5, .18); box-shadow: inset 0 0 0 2px rgba(242, 183, 5, .5); }
+.cs-poderes .destino span { color: #ffe27a; }
+.cs-poderes.fila { flex-direction: row; } .cs-poderes.fila > div { flex: 1; font-size: 14px; }
+.cs-mi-region small { font-family: 'Nunito'; font-size: 14px; opacity: .8; }
+.cs-reg { justify-content: flex-start; }
+@media (max-width: 760px), (max-height: 520px) { .cs-poderes.fila { flex-direction: column; } }

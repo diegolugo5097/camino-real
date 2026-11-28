@@ -1,0 +1,130 @@
+/* ================= Campo de batalla (cámara más alejada) ================= */
+/* Arriba: menú y mazo a la izquierda; rivales con su campo a lo ancho */
+.cr-mesa .cr-mazo-camino { left: 22px; top: 74px; width: 104px; }
+.cr-mesa .cr-mazo-camino .cr-dorso { width: 104px; }
+.cr-mesa .cr-mazo-camino span { top: 50px; }
+.cr-mesa .cr-rivales { left: 300px; right: 14px; top: 10px; transform: none; display: flex; gap: 16px; justify-content: center; align-items: flex-start; }
+.cr-rivales.n1 { left: 360px; right: 360px; }
+.cr-rival-zona { flex: 1 1 0; min-width: 0; max-width: 820px; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.cr-rival-zona.fuera { opacity: .45; filter: grayscale(1); }
+.cr-mesa .cr-rival, .cr-mesa .cr-rivales.n1 .cr-rival, .cr-mesa .cr-rivales.n3 .cr-rival { width: auto; padding: 6px 10px; position: relative; }
+.cr-rival .cr-vida { width: 70px; height: 64px; } .cr-rival .cr-vida i { font-size: 76px; } .cr-rival .cr-vida b { font-size: 26px; }
+.cr-rival .cr-fx-pos { left: 37px; top: 37px; }
+.cr-rival.atacable { cursor: crosshair; }
+.cr-rival.apuntado { box-shadow: 0 0 0 4px #ff4b2e, 0 0 0 9px rgba(255, 75, 46, .45), 0 0 40px rgba(255, 75, 46, .8) !important; transform: scale(1.03); }
+.cr-mira { right: 84px; top: -14px; font-size: 13px; }
+
+/* Los campos: zonas marcadas donde se quedan los campeones */
+.cr-campo { position: relative; display: flex; gap: 10px; align-items: flex-start; justify-content: center; padding: 10px; border-radius: 20px;
+  background: rgba(11, 16, 38, .32); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .16), inset 0 0 30px rgba(0, 0, 0, .35); min-height: 172px; }
+.cr-campo::before { content: attr(data-label); position: absolute; top: -11px; left: 18px; background: rgba(11, 16, 38, .92); color: var(--tumbaga, #f2b705); font-family: 'Lilita One'; font-size: 13px; padding: 1px 10px; border-radius: 99px; white-space: nowrap; }
+.cr-campo.rival { min-height: 172px; }
+.cr-campo-vacio { align-self: center; opacity: .5; font-style: italic; font-size: 14px; }
+.cr-campeon-mesa { position: relative; }
+
+/* Mercado al centro */
+.cr-mesa .cr-mercado { top: 300px; left: 50%; transform: translateX(-50%); padding: 12px 14px; gap: 12px; }
+.cr-mesa .cr-slot.vacio { width: 158px; }
+.cr-mesa .cr-agua { left: 190px; top: 318px; }
+.cr-mesa .cr-cronica { top: 300px; right: 14px; height: 290px; width: 330px; }
+
+/* Fila del medio: tu campo a la izquierda y lo jugado a la derecha */
+.cr-mesa .cr-mis-campeones { left: 20px; top: 604px; bottom: auto; width: 860px; max-width: none; flex-wrap: nowrap; justify-content: flex-start; min-height: 190px; padding: 12px 14px; }
+.cr-mesa .cr-juego { left: 904px; right: 14px; width: auto; transform: none; top: 612px; text-align: left; }
+.cr-mesa .cr-juego-cartas { justify-content: flex-start; min-height: 0; gap: 8px; }
+
+/* Abajo: mano más baja (se levanta al pasar), retrato, pilas y recursos */
+.cr-mesa .cr-mano { left: 410px; right: 590px; bottom: -34px; }
+.cr-mesa .cr-mano-carta:hover { transform: translateY(-70px) scale(1.14); }
+.cr-mesa .cr-pilas { right: 286px; }
+.cr-mesa .cr-recursos { right: 14px; bottom: 14px; }
+
+/* ---------- Atacantes: cada carta con su combate ---------- */
+.cr-atk { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); z-index: 3; background: #c0392b; color: #fff; font-family: 'Lilita One'; font-size: 17px; padding: 1px 10px; border-radius: 99px;
+  border: 2px solid #1a0f07; box-shadow: 0 3px 0 #1a0f07; white-space: nowrap; pointer-events: none; }
+.cr-atk.sel { background: #ff4b2e; box-shadow: 0 0 0 3px #fff, 0 0 18px #ff4b2e; animation: latido .8s infinite; }
+.atacante { cursor: grab; touch-action: none; }
+.cr-mesa.apuntando, .cr-mesa.apuntando * { cursor: crosshair !important; }
+.cr-carta.seleccionada { transform: translateY(-14px) scale(1.06) !important; box-shadow: 0 0 0 .9cqw #1a0f07, 0 0 0 3.5cqw #ff4b2e, 0 0 12cqw 5cqw rgba(255, 75, 46, .85) !important; }
+.cr-carta.usado.seleccionada { transform: rotate(8deg) translateY(-10px) scale(1.06) !important; filter: none; }
+.cr-carta.apuntada { transform: scale(1.12) !important; box-shadow: 0 0 0 .9cqw #1a0f07, 0 0 0 4cqw #ff4b2e, 0 0 16cqw 6cqw rgba(255, 75, 46, .9) !important; }
+.cr-contador.combate { position: relative; }
+.cr-contador.arrastrable { cursor: grab; touch-action: none; box-shadow: inset 0 0 0 2px rgba(255, 90, 60, .7); }
+.cr-contador.seleccionada { box-shadow: inset 0 0 0 3px #ff4b2e, 0 0 20px rgba(255, 75, 46, .8); }
+.cr-contador .cr-atk { top: -12px; font-size: 14px; }
+
+/* Flecha y proyectiles */
+.cr-flechas { position: absolute; left: 0; top: 0; z-index: 38; pointer-events: none; overflow: visible; }
+.cr-flecha-hilo { stroke-dasharray: 18 26; animation: hiloFlecha .5s linear infinite; }
+@keyframes hiloFlecha { to { stroke-dashoffset: -44; } }
+.cr-flecha-n { font-family: 'Lilita One'; font-size: 22px; fill: #fff; stroke: #1a0f07; stroke-width: 1px; paint-order: stroke; }
+.cr-mira-giro { animation: giraMira 2s linear infinite; }
+@keyframes giraMira { to { transform: rotate(360deg); } }
+.cr-estela { stroke-dasharray: .25 1; animation: estela .45s ease-in forwards; }
+@keyframes estela { from { stroke-dashoffset: .25; } to { stroke-dashoffset: -1; } }
+.cr-fx-pos.libre { position: absolute; z-index: 39; }
+.cr-apunta-aviso { position: absolute; left: 50%; top: 566px; transform: translateX(-50%); z-index: 39; background: rgba(192, 57, 43, .95); color: #fff; font-weight: 900; padding: 5px 18px; border-radius: 99px; border: 2px solid #1a0f07; pointer-events: none; }
+
+/* ---------- Cartas que caen en la mesa ---------- */
+.cr-jugada { animation: none; }
+.cr-jugada.entra { animation: caeCarta .55s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes caeCarta {
+  0% { transform: translateY(330px) scale(.55) rotate(-14deg); opacity: 0; filter: brightness(2); }
+  55% { transform: translateY(-36px) scale(1.22) rotate(4deg); opacity: 1; filter: brightness(1.4); }
+  75% { transform: translateY(6px) scale(.96) rotate(-1deg); filter: brightness(1.1); }
+  100% { transform: none; filter: none; }
+}
+.cr-campeon-mesa.entra { animation: caeCampeon .7s cubic-bezier(.3, 1.3, .5, 1) both; z-index: 5; }
+@keyframes caeCampeon {
+  0% { transform: translateY(-160px) scale(1.8) rotate(10deg); opacity: 0; filter: brightness(2.2) drop-shadow(0 60px 30px rgba(0, 0, 0, .6)); }
+  55% { transform: translateY(0) scale(.92) rotate(-2deg); opacity: 1; filter: brightness(1.5); }
+  70% { transform: scale(1.06); }
+  100% { transform: none; filter: none; }
+}
+.cr-campo:has(.cr-campeon-mesa.entra) { animation: temblor .45s .36s ease; }
+@keyframes temblor { 20% { transform: translate(-5px, 3px); } 40% { transform: translate(5px, -3px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
+.cr-aterriza { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 4; }
+.cr-aterriza .onda { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; border: 6px solid var(--ac); box-shadow: 0 0 24px var(--ac), inset 0 0 24px var(--ac);
+  opacity: 0; animation: onda .7s .3s ease-out forwards; }
+.cr-aterriza .onda.b { animation-delay: .42s; border-width: 3px; border-color: #fff; }
+.cr-aterriza.fuerte .onda { left: -95px; top: -95px; width: 190px; height: 190px; animation-delay: .38s; }
+.cr-aterriza.fuerte .onda.b { animation-delay: .5s; }
+@keyframes onda { 0% { opacity: .95; transform: scale(.2); } 100% { opacity: 0; transform: scale(1.9); } }
+.cr-aterriza b { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, #fff, var(--ac)); box-shadow: 0 0 10px var(--ac);
+  opacity: 0; animation: chispa .65s .32s ease-out forwards; }
+.cr-aterriza.fuerte b { width: 13px; height: 13px; animation-delay: .4s; }
+@keyframes chispa { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1.2); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(.3); } }
+.cr-aterriza .escudo { position: absolute; left: -40px; top: -48px; font-style: normal; font-size: 80px; opacity: 0; filter: drop-shadow(0 0 16px #f2b705); animation: escudo .9s .45s ease-out forwards; }
+@keyframes escudo { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(1.5) translateY(-20px); } }
+/* Aliado: destello cuando se activa */
+.cr-carta.aliada { animation: aliadoActiva .8s ease-out; }
+@keyframes aliadoActiva { 0% { filter: brightness(2.2) saturate(1.5); transform: scale(1.12); } 100% { filter: none; transform: none; } }
+
+/* ---------- Disparadores en las cartas ---------- */
+.cr-trig { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1cqw 2.5cqw; border-top: .6cqw dashed rgba(26, 15, 7, .3); padding-top: 1.2cqw; text-align: center; }
+.cr-tag { font-family: 'Nunito'; font-weight: 900; font-size: 4.4cqw; text-transform: uppercase; letter-spacing: .03em; color: #fff; border-radius: 99px; padding: .4cqw 2.4cqw; background: #555; }
+.cr-trig.entrar .cr-tag, .tg.entrar { background: #1c8a8a; }
+.cr-trig.descartar .cr-tag, .tg.descartar { background: #8e44ad; }
+.cr-trig.caer .cr-tag, .tg.caer { background: #3a2a1f; }
+.cr-trig.comprar .cr-tag, .tg.comprar { background: #b8860b; }
+.cr-trig .ef-num { font-size: 8cqw; } .cr-trig .ef-num img { width: 8cqw; height: 8cqw; } .cr-trig .ef-txt { font-size: 5cqw; }
+.cr-carta.f-arrieros .cr-arte img.viejo { object-fit: cover; object-position: 50% 12%; }
+
+/* ---------- Tutorial ---------- */
+.tut { position: absolute; inset: 0; z-index: 80; }
+.tut-velo { position: absolute; inset: 0; background: rgba(5, 8, 22, .7); }
+.tut-luz { position: absolute; border-radius: 22px; box-shadow: 0 0 0 4px #f2b705, 0 0 30px 6px rgba(242, 183, 5, .7), 0 0 0 9999px rgba(5, 8, 22, .72); transition: all .35s cubic-bezier(.3, 1.2, .5, 1); pointer-events: none; }
+.tut-burbuja { position: absolute; background: #fbf4e4; color: #1a0f07; border-radius: 22px; padding: 18px 22px 16px; box-shadow: 0 0 0 5px #141b3d, 0 20px 50px rgba(0, 0, 0, .6); animation: entraDec .3s cubic-bezier(.3, 1.4, .5, 1); overflow: hidden; }
+.tut-burbuja::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--mola); }
+.tut-paso { font-size: 13px; font-weight: 900; text-transform: uppercase; color: #7a3fb0; letter-spacing: .05em; margin-top: 4px; }
+.tut-burbuja h3 { font-family: 'Lilita One'; font-weight: 400; font-size: 30px; margin: 2px 0 8px; }
+.tut-texto { font-size: 18px; line-height: 1.4; }
+.tut-lista { margin: 0; padding-left: 4px; list-style: none; display: grid; gap: 6px; font-size: 16px; }
+.tg { color: #fff; font-size: 12px; border-radius: 99px; padding: 1px 8px; margin-right: 4px; }
+.tut-botones { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.tut-puntos { flex: 1; display: flex; gap: 5px; justify-content: center; }
+.tut-puntos i { width: 9px; height: 9px; border-radius: 50%; background: #cfc5ad; }
+.tut-puntos i.on { background: #e8483a; transform: scale(1.3); }
+.cr-mesa img { -webkit-user-drag: none; user-select: none; }
+
+.tut-p { margin: 0 0 8px; } .tut-nota { font-size: 14px; opacity: .75; margin: 8px 0 0; }

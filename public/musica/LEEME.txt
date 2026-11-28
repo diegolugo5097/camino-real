@@ -1,0 +1,15 @@
+Música de Camino Real
+=====================
+Pon aquí tus canciones en MP3 con estos nombres exactos (en minúsculas):
+
+  inicio.mp3    -> Pantalla de inicio y sala de espera
+  andina.mp3    -> Partida en la mesa Andina
+  caribe.mp3    -> Partida en la mesa Caribe
+  pacifica.mp3  -> Partida en la mesa Pacífica
+  llanos.mp3    -> Partida en la mesa de la Orinoquía
+  amazonia.mp3  -> Partida en la mesa Amazónica
+
+Cada jugador escucha la canción de la región que eligió (la misma de su mesa).
+Suenan en bucle y entran con un fundido suave.
+Si falta alguna, ese tema se toca con la música sintetizada del juego.
+El volumen se ajusta con el botón de sonido de la mesa.

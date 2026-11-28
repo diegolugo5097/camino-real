@@ -1,0 +1,245 @@
+/* ================= Camino Real ================= */
+:root { --tinta-cr: #1a0f07; }
+
+/* ---------- Cartas ---------- */
+.cr-carta-caja { container-type: inline-size; flex: 0 0 auto; }
+.cr-carta { position: relative; width: 100%; aspect-ratio: 5 / 7.2; border-radius: 7cqw; background: linear-gradient(170deg, var(--fcl), #f6ecd6 40%, #efe0c2);
+  border: 3.2cqw solid var(--fc); box-shadow: 0 0 0 .9cqw var(--tinta-cr), 0 4cqw 8cqw rgba(0, 0, 0, .45); display: flex; flex-direction: column; overflow: visible; color: var(--tinta-cr); font-family: 'Nunito', sans-serif; user-select: none; }
+.cr-carta.clic { cursor: pointer; transition: transform .15s, filter .15s, box-shadow .15s; }
+.cr-cab { display: flex; align-items: center; gap: 2cqw; padding: 2.5cqw 3cqw 1.5cqw; min-height: 17cqw; }
+.cr-costo { flex: 0 0 auto; width: 15cqw; height: 15cqw; border-radius: 50%; display: grid; place-items: center; font-family: 'Lilita One', sans-serif; font-size: 10cqw; color: #3a2405; background: radial-gradient(circle at 35% 30%, #fff1b0, #f0b92e 55%, #b07a12); border: .9cqw solid var(--tinta-cr); box-shadow: 0 1cqw 0 rgba(0, 0, 0, .35); }
+.cr-nombre { font-family: 'Lilita One', sans-serif; font-size: 7.4cqw; line-height: 1.02; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cr-arte { margin: 0 3cqw; height: 52cqw; border-radius: 3cqw; overflow: hidden; border: .8cqw solid var(--tinta-cr); background: radial-gradient(circle at 50% 40%, #fff7e6, var(--fcl)); }
+.cr-arte img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cr-carta.t-campeon .cr-arte img, .cr-carta.t-accion .cr-arte img { object-fit: cover; object-position: 50% 15%; }
+.cr-tipo { margin: 1.5cqw 3cqw 0; font-size: 5.2cqw; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--fc); filter: brightness(.8); }
+.cr-texto { flex: 1; margin: 1cqw 3cqw 3cqw; display: flex; flex-direction: column; gap: 1.5cqw; justify-content: center; font-size: 6cqw; line-height: 1.12; font-weight: 700; }
+.cr-ef, .cr-aliado, .cr-sac { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5cqw 3cqw; text-align: center; }
+.cr-aliado, .cr-sac { border-top: .6cqw dashed rgba(26, 15, 7, .3); padding-top: 1.5cqw; }
+.cr-ico { width: 9cqw; height: 9cqw; border-radius: 50%; display: inline-grid; place-items: center; background: var(--fc); color: #fff; font-size: 6cqw; flex: 0 0 auto; }
+.cr-sac .cr-ico { background: #3a2a1f; }
+.cr-usar { font-size: 8cqw; color: var(--fc); font-weight: 900; }
+.ef-num { display: inline-flex; align-items: center; gap: .8cqw; font-family: 'Lilita One', sans-serif; font-size: 10cqw; line-height: 1; }
+.ef-num img { width: 10cqw; height: 10cqw; object-fit: contain; }
+.ef-num.vida i { font-style: normal; color: #c0392b; font-size: 10cqw; }
+.ef-num.combate b { color: #9b2c1c; } .ef-num.oro b { color: #8a5b00; } .ef-num.vida b { color: #2e7d32; }
+.ef-txt { font-size: 5.6cqw; }
+.cr-defensa { position: absolute; right: -4cqw; bottom: -4cqw; width: 18cqw; height: 20cqw; display: grid; place-items: center; font-family: 'Lilita One', sans-serif; font-size: 10cqw; color: #fff;
+  background: #5a5a66; border: .9cqw solid var(--tinta-cr); clip-path: polygon(50% 0, 100% 15%, 100% 60%, 50% 100%, 0 60%, 0 15%); }
+.cr-defensa.guardia { background: linear-gradient(#e0a526, #9c6a0c); width: 21cqw; height: 23cqw; }
+.cr-carta.compacta { aspect-ratio: auto; }
+.cr-carta.compacta .cr-arte { height: 62cqw; margin-bottom: 3cqw; }
+.cr-carta.compacta .cr-nombre { font-size: 9cqw; }
+.cr-carta.compacta .cr-cab { min-height: 20cqw; }
+.cr-carta.usado { filter: grayscale(.7) brightness(.75); transform: rotate(8deg); }
+.cr-carta.comprable { box-shadow: 0 0 0 .9cqw var(--tinta-cr), 0 0 0 3cqw #ffd04a, 0 0 9cqw 4cqw rgba(255, 208, 74, .8); animation: latido 1.4s ease-in-out infinite; }
+.cr-carta.comprable:hover, .cr-carta.jugable:hover, .cr-carta.listo:hover, .cr-carta.derribable:hover { transform: translateY(-8px) scale(1.04); }
+.cr-carta.listo { box-shadow: 0 0 0 .9cqw var(--tinta-cr), 0 0 0 3cqw #7fe07a, 0 0 9cqw 4cqw rgba(127, 224, 122, .7); }
+.cr-carta.derribable { box-shadow: 0 0 0 .9cqw var(--tinta-cr), 0 0 0 3cqw #ff5a3c, 0 0 9cqw 4cqw rgba(255, 90, 60, .8); animation: latido 1s ease-in-out infinite; }
+.cr-carta.aliada { box-shadow: 0 0 0 .9cqw var(--tinta-cr), 0 0 0 2.5cqw var(--fc), 0 0 8cqw 3cqw var(--fc); }
+@keyframes latido { 50% { filter: brightness(1.12); } }
+
+/* Héroes en la sala */
+.cr-heroe { position: relative; background: #f6ecd6; border: 3px solid #1a0f07; border-radius: 14px; padding: 8px; display: grid; gap: 4px; font-size: 12.5px; line-height: 1.25; box-shadow: 0 4px 0 rgba(0, 0, 0, .3); }
+.cr-heroe.clic { cursor: pointer; } .cr-heroe.clic:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px #e0a526, 0 6px 0 rgba(0, 0, 0, .3); }
+.cr-heroe.tomado { opacity: .5; }
+.cr-heroe-arte { height: 150px; border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 30%, #fff3d6, #d9b47c); }
+.cr-heroe-arte img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; }
+.cr-heroe-nombre { font-family: 'Lilita One', sans-serif; font-size: 16px; line-height: 1.1; } .cr-heroe-nombre small { display: block; font-family: 'Nunito'; font-weight: 800; font-size: 12px; opacity: .7; }
+.cr-heroe-linea.destino { background: #fff1c9; border-radius: 8px; padding: 3px 6px; }
+.cr-heroe-tomado { position: absolute; inset: auto 8px 8px; background: #1a0f07; color: #f4e9d2; text-align: center; border-radius: 8px; font-weight: 800; padding: 3px; }
+.config-personajes:has(.cr-heroe) { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+
+/* ---------- Mesa ---------- */
+.cr-mesa { position: absolute; inset: 0; overflow: hidden; color: #f4e9d2; font-family: 'Nunito', sans-serif; background-color: #3b2414; background-size: cover; background-position: center;
+  background-image: radial-gradient(ellipse at 50% 45%, #7a4a26, #3b2414 70%); }
+.cr-velo { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, transparent 40%, rgba(10, 5, 2, .55) 100%); }
+.cr-retrato { flex: 0 0 auto; border-radius: 50%; border: 5px solid; overflow: hidden; background: radial-gradient(circle at 50% 35%, #f4e9d2, #b08a5a); box-shadow: 0 4px 10px rgba(0, 0, 0, .5); }
+.cr-retrato img { width: 100%; height: 175%; object-fit: cover; object-position: 50% 3%; display: block; }
+.cr-nombre-j { font-family: 'Lilita One', sans-serif; font-size: 22px; line-height: 1.1; color: var(--c); filter: brightness(1.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-nombre-j small { font-family: 'Nunito'; font-size: 14px; font-weight: 800; color: #f4e9d2; filter: none; opacity: .75; }
+.cr-rol { font-size: 14px; opacity: .8; }
+.cr-cuentas { display: flex; gap: 10px; font-weight: 800; font-size: 16px; margin-top: 2px; }
+.cr-cuentas.grande { font-size: 19px; }
+.cr-destino-chip { color: #ffd04a; }
+.cr-vida { position: relative; display: grid; place-items: center; width: 84px; height: 78px; flex: 0 0 auto; }
+.cr-vida i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 92px; line-height: 1; color: #c0392b; text-shadow: 0 4px 0 #1a0f07, 0 0 3px #1a0f07; }
+.cr-vida b { position: relative; font-family: 'Lilita One', sans-serif; font-size: 30px; color: #fff; text-shadow: 0 2px 0 #1a0f07, 0 0 4px #1a0f07; margin-top: -6px; }
+.cr-vida.grande { width: 110px; height: 100px; } .cr-vida.grande i { font-size: 120px; } .cr-vida.grande b { font-size: 40px; }
+
+.cr-rivales { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; align-items: flex-start; z-index: 5; }
+.cr-rival { width: 440px; background: rgba(26, 15, 7, .86); border: 4px solid var(--c); border-radius: 20px; padding: 10px 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, .5); }
+.cr-rivales.n1 .cr-rival { width: 520px; }
+.cr-rival.actual { box-shadow: 0 0 0 4px #ffd04a, 0 0 30px rgba(255, 208, 74, .6); }
+.cr-rival.fuera { opacity: .45; filter: grayscale(1); }
+.cr-rival-cab { position: relative; display: flex; gap: 12px; align-items: center; }
+.cr-rival-info { flex: 1; min-width: 0; }
+.cr-rival.atacable .cr-rival-cab { cursor: crosshair; }
+.cr-rival.atacable { border-color: #ff5a3c; animation: miraPulso 1s ease-in-out infinite; }
+@keyframes miraPulso { 50% { box-shadow: 0 0 0 4px #ff5a3c, 0 0 30px rgba(255, 90, 60, .7); } }
+.cr-mira { position: absolute; right: 90px; top: -18px; background: #c0392b; color: #fff; font-weight: 900; border-radius: 99px; padding: 2px 12px; font-size: 15px; border: 2px solid #1a0f07; }
+.cr-mira.bloqueado { background: #5a5a66; }
+.cr-campeones-rival { display: flex; gap: 8px; margin-top: 6px; padding-top: 6px; border-top: 2px dashed rgba(244, 233, 210, .2); flex-wrap: wrap; }
+.cr-fuera { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Lilita One'; font-size: 26px; color: #ffb3a3; text-shadow: 0 2px 0 #000; }
+.golpe-a, .golpe-b { animation: golpeCr .5s ease; }
+@keyframes golpeCr { 15% { transform: translateX(-10px); filter: brightness(1.8) sepia(1) hue-rotate(-30deg); } 35% { transform: translateX(8px); } 60% { transform: translateX(-4px); } }
+.cr-rivales .golpe-a, .cr-rivales .golpe-b { animation-name: golpeCr; }
+.cr-fx-pos { position: absolute; left: 48px; top: 48px; width: 0; height: 0; pointer-events: none; z-index: 9; }
+.cr-fx { position: absolute; background-repeat: no-repeat; }
+.cr-flota { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-family: 'Lilita One', sans-serif; font-size: 34px; pointer-events: none; animation: flota 1.4s ease-out forwards; text-shadow: 0 3px 0 #1a0f07, 0 0 6px #1a0f07; white-space: nowrap; z-index: 10; }
+.cr-flota.menos { color: #ff6b4f; } .cr-flota.mas { color: #8ef08a; } .cr-flota.oro.mas { color: #ffd04a; } .cr-flota.combate.mas { color: #ff9a6a; }
+@keyframes flota { from { opacity: 0; transform: translate(-50%, 10px) scale(.6); } 15% { opacity: 1; transform: translate(-50%, -10px) scale(1.2); } to { opacity: 0; transform: translate(-50%, -80px) scale(1); } }
+
+.cr-menu { position: absolute; top: 12px; right: 14px; z-index: 12; display: flex; gap: 8px; align-items: center; background: rgba(26, 15, 7, .82); border-radius: 14px; padding: 6px 10px; }
+.cr-ronda { font-family: 'Lilita One'; font-size: 18px; } .cr-ronda b { color: #ffd04a; }
+.cr-sala { font-size: 13px; opacity: .75; }
+.cr-chat { position: absolute; top: 64px; right: 14px; width: 380px; z-index: 30; background: #f4e9d2; color: #2b1d12; border-radius: 14px; padding: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
+
+/* Mercado */
+.cr-mercado { position: absolute; left: 50%; top: calc(268px + var(--ey, 0px) * .2); transform: translateX(-50%); display: flex; gap: 14px; align-items: center; z-index: 4;
+  background: rgba(26, 15, 7, .5); border: 3px solid rgba(224, 165, 38, .55); border-radius: 22px; padding: 14px 18px; box-shadow: inset 0 0 40px rgba(0, 0, 0, .5); }
+.cr-slot { position: relative; }
+.cr-slot.vacio { width: 176px; aspect-ratio: 5 / 7.2; border: 3px dashed rgba(244, 233, 210, .25); border-radius: 12px; }
+.cr-slot.aparece { animation: apareceCarta .5s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes apareceCarta { from { transform: rotateY(90deg) translateY(-30px); opacity: 0; } }
+.cr-slot.agua { margin-left: 10px; padding-left: 18px; border-left: 3px dashed rgba(244, 233, 210, .3); }
+.cr-quedan { position: absolute; left: 50%; bottom: -26px; transform: translateX(calc(-50% + 9px)); font-size: 14px; font-weight: 800; white-space: nowrap; }
+.cr-mazo-camino { position: relative; width: 120px; display: grid; justify-items: center; gap: 4px; }
+.cr-dorso { width: 120px; aspect-ratio: 5 / 7.2; border-radius: 10px; border: 4px solid #1a0f07; background: repeating-linear-gradient(45deg, #6b3b1c 0 10px, #7d4a24 10px 20px); background-size: cover;
+  box-shadow: 3px 3px 0 #1a0f07, 6px 6px 0 rgba(0, 0, 0, .4); }
+.cr-mazo-camino span { position: absolute; top: 60px; font-family: 'Lilita One'; font-size: 34px; color: #ffd04a; text-shadow: 0 2px 0 #000; }
+.cr-mazo-camino small { font-family: 'Lilita One'; font-size: 16px; }
+.cr-desterradas { position: absolute; right: 14px; top: -14px; background: #3a2a1f; border: 2px solid #1a0f07; border-radius: 99px; padding: 1px 10px; font-weight: 800; font-size: 14px; }
+
+/* En juego */
+.cr-juego { position: absolute; left: 50%; transform: translateX(-50%); top: calc(545px + var(--ey, 0px) * .45); width: 980px; z-index: 3; text-align: center; }
+.cr-juego-tit { font-family: 'Lilita One'; font-size: 18px; filter: brightness(1.4); text-shadow: 0 2px 0 #000; margin-bottom: 4px; }
+.cr-juego-cartas { display: flex; justify-content: center; gap: 8px; min-height: 120px; flex-wrap: nowrap; }
+.cr-jugada { position: relative; animation: jugada .35s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes jugada { from { transform: translateY(160px) scale(.6); opacity: 0; } }
+.cr-jugada:not(:first-child) { margin-left: calc(-1 * max(0px, (var(--n, 0) - 7) * 20px)); }
+.cr-sacrificar { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); white-space: nowrap; background: #3a2a1f; color: #ffd9c9; border: 2px solid #1a0f07; border-radius: 99px; font-weight: 800; font-size: 13px; padding: 3px 10px; cursor: pointer; z-index: 2; }
+.cr-sacrificar:hover { background: #c0392b; color: #fff; }
+.cr-vacio { align-self: center; opacity: .6; font-style: italic; }
+
+/* Crónica */
+.cr-cronica { position: absolute; right: 14px; top: calc(520px + var(--ey, 0px) * .45); bottom: 250px; overflow: hidden; align-content: start; width: 340px; z-index: 3; background: rgba(26, 15, 7, .78); border-radius: 16px; padding: 10px 12px; display: grid; gap: 4px; font-size: 14px; line-height: 1.25; }
+.cr-cronica div { border-left: 4px solid transparent; padding-left: 8px; }
+.cr-cronica div:first-child { font-weight: 800; font-size: 15px; }
+
+/* Tu zona */
+.cr-yo { position: absolute; left: 14px; bottom: 14px; z-index: 8; display: flex; gap: 12px; align-items: center; width: 470px; background: rgba(26, 15, 7, .9); border: 4px solid var(--c); border-radius: 22px; padding: 10px 14px; box-shadow: 0 10px 24px rgba(0, 0, 0, .55); }
+.cr-yo.actual { box-shadow: 0 0 0 4px #ffd04a, 0 0 30px rgba(255, 208, 74, .6); }
+.cr-yo-info { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.cr-destino { border: 2px solid #1a0f07; border-radius: 12px; background: linear-gradient(#ffe08a, #e0a526); color: #2b1d12; font-weight: 900; font-size: 15px; padding: 6px 10px; cursor: pointer; box-shadow: 0 3px 0 #1a0f07; text-align: left; }
+.cr-destino:disabled { opacity: .45; cursor: default; }
+.cr-mis-campeones { position: absolute; left: 14px; bottom: 200px; z-index: 6; display: flex; gap: 12px; max-width: 520px; flex-wrap: wrap-reverse; }
+.cr-mi-campeon { position: relative; }
+.cr-usar-chip { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); background: #3c8c3a; color: #fff; border: 2px solid #1a0f07; border-radius: 99px; padding: 1px 10px; font-weight: 900; font-size: 13px; pointer-events: none; white-space: nowrap; }
+.cr-mano { position: absolute; left: 50%; bottom: -70px; width: 0; height: 280px; z-index: 9; }
+.cr-mano-carta { position: absolute; left: -95px; bottom: 0; transform: var(--t); transform-origin: 50% 130%; transition: transform .2s; }
+.cr-mano-carta:hover { transform: var(--t) translateY(-90px) scale(1.15); z-index: 50 !important; }
+.cr-recursos { position: absolute; right: 14px; bottom: 14px; z-index: 8; width: 330px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: rgba(26, 15, 7, .88); border-radius: 22px; padding: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, .55); }
+.cr-contador { position: relative; display: grid; justify-items: center; background: rgba(244, 233, 210, .08); border-radius: 14px; padding: 6px; }
+.cr-contador img { width: 42px; height: 42px; object-fit: contain; }
+.cr-contador b { font-family: 'Lilita One'; font-size: 44px; line-height: 1; }
+.cr-contador.oro b { color: #ffd04a; } .cr-contador.combate b { color: #ff8a65; }
+.cr-contador small { font-weight: 800; text-transform: uppercase; font-size: 12px; opacity: .8; }
+.cr-botones { grid-column: span 2; display: grid; gap: 8px; }
+.cr-botones .btn { font-size: 18px; }
+.cr-ayuda { font-size: 13px; text-align: center; opacity: .85; }
+.cr-espera { grid-column: span 2; text-align: center; font-weight: 800; padding: 8px; opacity: .85; }
+
+/* Decisiones, zoom, letrero, final */
+.cr-decision { position: absolute; inset: 0; z-index: 40; background: rgba(10, 5, 2, .6); display: grid; place-items: center; }
+.cr-decision-caja { width: min(1100px, 92%); max-height: 86%; overflow-y: auto; background: #f4e9d2; color: #2b1d12; border: 5px solid #e0a526; border-radius: 24px; padding: 20px 24px; box-shadow: 0 0 0 3px #1a0f07, 0 20px 50px rgba(0, 0, 0, .6); animation: entraDec .25s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes entraDec { from { transform: scale(.92); opacity: 0; } }
+.cr-decision-caja h2 { font-family: 'Lilita One'; font-weight: 400; font-size: 32px; margin: 0 0 12px; }
+.cr-opciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.cr-opcion { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 3px solid #1a0f07; border-radius: 16px; background: #fff8e8; padding: 10px; cursor: pointer; min-width: 160px; font-family: 'Nunito'; color: #2b1d12; box-shadow: 0 4px 0 rgba(0, 0, 0, .3); }
+.cr-opcion:hover { background: #ffe9b8; transform: translateY(-3px); }
+.cr-opcion img { width: 80px; height: 80px; object-fit: contain; }
+.cr-opcion b { font-size: 18px; } .cr-opcion small { display: block; font-size: 14px; opacity: .75; }
+.cr-opcion span { text-align: center; }
+.cr-opcion.salida { align-self: center; background: transparent; }
+.cr-ataque { width: 560px; text-align: center; }
+.cr-ataque input { width: 100%; accent-color: #c0392b; }
+.cr-ataque-n { font-family: 'Lilita One'; font-size: 60px; color: #c0392b; } .cr-ataque-n small { font-size: 22px; color: #2b1d12; }
+.cr-decide-otro { position: absolute; left: 50%; top: calc(214px + var(--ey, 0px) * .1); transform: translateX(-50%); z-index: 11; background: rgba(26, 15, 7, .9); border: 2px solid #e0a526; border-radius: 99px; padding: 4px 16px; font-weight: 800; }
+.cr-zoom { position: absolute; inset: 0; z-index: 45; background: rgba(10, 5, 2, .72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: zoom-out; }
+.cr-zoom p { font-style: italic; font-size: 20px; }
+.cr-letrero { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 35; pointer-events: none; font-family: 'Lilita One'; font-size: 90px; color: #ffd04a; -webkit-text-stroke: 3px #1a0f07; text-shadow: 0 8px 0 #1a0f07, 0 0 40px rgba(0, 0, 0, .8); white-space: nowrap; animation: letrero 1.5s ease forwards; }
+@keyframes letrero { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 25% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%); } }
+.cr-fin { position: absolute; inset: 0; z-index: 60; background: rgba(10, 5, 2, .75); display: grid; place-items: center; }
+.cr-fin-caja { text-align: center; background: #f4e9d2; color: #2b1d12; border: 6px solid #e0a526; border-radius: 28px; padding: 24px 40px; animation: entraDec .4s; }
+.cr-fin-caja img { height: 320px; }
+.cr-fin-caja h1 { font-family: 'Lilita One'; font-weight: 400; font-size: 46px; margin: 6px 0; }
+.cr-reemplazo { position: absolute; left: 50%; bottom: 300px; transform: translateX(-50%); z-index: 20; display: grid; gap: 6px; }
+.reglas ul { margin: 6px 0 10px 20px; } .reglas li { margin: 4px 0; } .reglas .ico { width: 22px; height: 22px; vertical-align: middle; }
+.reglas-facciones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; }
+.reglas-facciones div { border: 3px solid; border-radius: 12px; padding: 6px 8px; display: grid; font-size: 14px; }
+.portada-sub { position: absolute; left: 50%; top: 33%; transform: translateX(-50%) rotate(-4deg); font-family: 'Lilita One', sans-serif; font-size: clamp(1.4rem, 3.4vw, 3.4rem); color: #fff3c4; background: #8a3fb4; border: 3px solid #1a0f07; border-radius: 12px; padding: .05em .6em; box-shadow: 0 6px 0 #1a0f07; text-shadow: 0 3px 0 #1a0f07; animation: aparecer .8s ease .4s both; }
+@media (max-aspect-ratio: 1/1) { .portada-sub { top: 24vh; font-size: 1.6rem; } }
+
+/* ===== Distribución tipo mesa vista desde arriba (como la referencia) ===== */
+/* Piso de piedra mientras no exista la imagen del mapa */
+.cr-mesa { background-size: cover, 160px 160px; }
+.cr-mesa::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(0deg, transparent 0 158px, rgba(0, 0, 0, .35) 158px 162px), repeating-linear-gradient(90deg, transparent 0 238px, rgba(0, 0, 0, .3) 238px 242px); }
+.cr-velo { background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(10, 5, 2, .5) 100%); }
+
+/* Menú arriba a la izquierda */
+.cr-menu { left: 14px; right: auto; top: 12px; }
+.cr-chat { left: 14px; right: auto; }
+
+/* Mazo del Camino arriba a la izquierda, aguardiente a la izquierda del mercado */
+.cr-mazo-camino { position: absolute; left: 300px; top: 70px; z-index: 4; width: 120px; }
+.cr-agua { position: absolute; left: 70px; top: 300px; z-index: 4; }
+.cr-quedan { transform: translateX(-50%); }
+
+/* Rivales arriba a la derecha */
+.cr-rivales { left: auto; right: 14px; top: 12px; transform: none; gap: 12px; }
+.cr-rival, .cr-rivales.n1 .cr-rival { width: 400px; padding: 8px 10px; }
+.cr-rivales.n3 .cr-rival { width: 360px; }
+.cr-rivales.n3 .cr-nombre-j { font-size: 19px; }
+
+/* Mercado: fila de 5 cartas grandes en el centro */
+.cr-mercado { top: calc(255px + var(--ey, 0px) * .15); left: calc(50% + 10px); padding: 12px 16px; gap: 12px; }
+.cr-slot.vacio { width: 204px; }
+.cr-desterradas { right: 12px; top: -14px; }
+
+/* Crónica a la derecha del mercado */
+.cr-cronica { right: 14px; left: auto; top: calc(255px + var(--ey, 0px) * .15); bottom: auto; height: 300px; width: 300px; }
+.cr-cronica-tit { font-family: 'Lilita One'; font-size: 16px; color: #e0a526; border: 0 !important; padding: 0 !important; font-weight: 400 !important; }
+
+/* Fila del medio: tus campeones a la izquierda, lo jugado a la derecha */
+.cr-mis-campeones { left: 20px; top: calc(600px + var(--ey, 0px) * .5); bottom: auto; max-width: 560px; flex-wrap: nowrap; gap: 10px; }
+.cr-juego { left: 600px; transform: none; top: calc(585px + var(--ey, 0px) * .5); width: 920px; text-align: left; }
+.cr-juego-cartas { justify-content: flex-start; min-height: 0; }
+.cr-juego-tit { padding-left: 4px; }
+.cr-vacio { padding-left: 4px; }
+
+/* Abajo: retrato a la izquierda, mano en fila, pilas y contadores a la derecha */
+.cr-yo { width: 360px; flex-wrap: wrap; padding: 8px 12px; gap: 10px; }
+.cr-yo .cr-retrato { width: 96px !important; height: 96px !important; }
+.cr-yo-info { min-width: 120px; }
+.cr-mano { left: 400px; right: 520px; bottom: 12px; width: auto; height: auto; display: flex; justify-content: center; align-items: flex-end; }
+.cr-mano-carta { position: relative; left: auto; bottom: auto; transform: none; transition: transform .18s; }
+.cr-mano-carta:hover { transform: translateY(-40px) scale(1.12); }
+.cr-pilas { position: absolute; right: 290px; bottom: 14px; z-index: 8; display: flex; gap: 12px; align-items: flex-end; }
+.cr-pila { position: relative; width: 104px; display: grid; justify-items: center; gap: 2px; }
+.cr-pila .cr-dorso, .cr-pila-vacia { width: 104px; aspect-ratio: 5 / 7.2; border-radius: 10px; }
+.cr-pila .cr-carta-caja { width: 104px !important; }
+.cr-pila-vacia { border: 3px dashed rgba(244, 233, 210, .3); }
+.cr-pila b { position: absolute; top: 40%; font-family: 'Lilita One'; font-size: 30px; color: #ffd04a; text-shadow: 0 2px 0 #000, 0 0 6px #000; pointer-events: none; }
+.cr-pila small { font-family: 'Lilita One'; font-size: 15px; }
+.cr-recursos { width: 260px; right: 14px; bottom: 14px; padding: 10px; gap: 8px; }
+.cr-contador b { font-size: 38px; }
+.cr-contador img { width: 34px; height: 34px; }
+.cr-botones .btn { font-size: 16px; }
+.cr-reemplazo { bottom: 320px; }
+.cr-cuentas span { white-space: nowrap; }
+.cr-rivales.n3 .cr-cuentas { gap: 7px; font-size: 15px; }
+.cr-rivales.n3 .cr-vida { width: 70px; } .cr-rivales.n3 .cr-vida i { font-size: 80px; }
+.cr-yo { flex-wrap: nowrap; width: 380px; }
+.cr-yo .cr-vida.grande { width: 90px; } .cr-yo .cr-vida.grande i { font-size: 100px; } .cr-yo .cr-vida.grande b { font-size: 34px; }

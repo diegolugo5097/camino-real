@@ -1,0 +1,131 @@
+/* =====================================================================
+   Camino Real — identidad visual propia (distinta de Arrieros y Cuchillos):
+   noche añil con dorado de tumbaga, bordes de mola en zigzag y colores vivos de cada región.
+   ===================================================================== */
+:root {
+  --anil: #141b3d; --anil-2: #1f2a5c; --noche: #0b1026; --tumbaga: #f2b705; --tumbaga-2: #c98a04; --crema: #fff7e8; --tinta: #10142b;
+  --mola: repeating-linear-gradient(135deg, #e8483a 0 10px, #f2b705 10px 20px, #1fa3c8 20px 30px, #2f8a3a 30px 40px, #9b5de5 40px 50px);
+}
+body { background: var(--noche); }
+h1, h2, h3 { font-family: 'Lilita One', sans-serif; letter-spacing: .01em; }
+
+/* Botones */
+.btn { font-family: 'Nunito'; font-weight: 900; border: 0; border-radius: 999px; padding: .55em 1.3em; background: var(--tumbaga); color: var(--tinta); box-shadow: 0 4px 0 var(--tumbaga-2), 0 8px 18px rgba(0, 0, 0, .35); }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--tumbaga-2); }
+.btn.sec { background: #e6e9ff; box-shadow: 0 4px 0 #9aa3d8; }
+.btn.rojo { background: #e8483a; color: #fff; box-shadow: 0 4px 0 #a82a1f, 0 8px 18px rgba(0, 0, 0, .35); }
+.chip { background: #e6e9ff; border-color: #6b74b8; color: var(--tinta); }
+
+/* ---------- Inicio ---------- */
+.ini { position: fixed; inset: 0; overflow: hidden; display: grid; place-items: center; align-content: center; gap: 3vh; color: var(--crema);
+  background: radial-gradient(ellipse at 50% 35%, #2a3a86 0%, var(--anil) 45%, var(--noche) 100%); }
+.ini-patron { position: absolute; inset: 0; opacity: .14; pointer-events: none;
+  background: repeating-conic-gradient(from 45deg, #f2b705 0 25%, transparent 0 50%) 0 0 / 46px 46px; mask: radial-gradient(ellipse at 50% 50%, transparent 30%, #000 75%); -webkit-mask: radial-gradient(ellipse at 50% 50%, transparent 30%, #000 75%); }
+.ini-titulo { text-align: center; position: relative; }
+.ini-pre { font-weight: 900; text-transform: uppercase; letter-spacing: .3em; font-size: clamp(.7rem, 1.3vw, 1rem); color: var(--tumbaga); }
+.ini-titulo h1 { font-size: clamp(3.4rem, 10vw, 9rem); line-height: .9; margin: .1em 0; color: var(--crema); text-shadow: 0 6px 0 #0b1026, 0 0 40px rgba(242, 183, 5, .35); }
+.ini-titulo h1 span { color: var(--tumbaga); }
+.ini-mola { height: 14px; width: min(70vw, 680px); margin: 0 auto; border-radius: 99px; background: var(--mola); box-shadow: 0 4px 0 #0b1026; }
+.ini-regiones { display: flex; gap: clamp(8px, 1.5vw, 22px); flex-wrap: wrap; justify-content: center; }
+.ini-region { display: grid; justify-items: center; gap: 4px; animation: subeRegion .6s cubic-bezier(.3, 1.5, .5, 1) both; }
+.ini-region i { width: clamp(52px, 6vw, 84px); height: clamp(52px, 6vw, 84px); border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: clamp(1.4rem, 2.8vw, 2.4rem); color: #fff;
+  background: var(--c); border: 4px solid var(--crema); box-shadow: 0 0 0 4px var(--c), 0 10px 20px rgba(0, 0, 0, .5); }
+.ini-region b { font-family: 'Lilita One'; font-weight: 400; font-size: clamp(.85rem, 1.4vw, 1.2rem); }
+@keyframes subeRegion { from { opacity: 0; transform: translateY(30px) scale(.6); } }
+.ini-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(560px, 88vw); }
+.ini-btn { font-family: 'Lilita One'; font-size: clamp(1rem, 1.8vw, 1.5rem); border: 0; border-radius: 18px; padding: .6em .8em; cursor: pointer; color: var(--tinta);
+  background: linear-gradient(#ffd34d, var(--tumbaga)); box-shadow: 0 6px 0 var(--tumbaga-2), 0 12px 24px rgba(0, 0, 0, .45); transition: transform .1s; }
+.ini-btn:hover { transform: translateY(-2px); }
+.ini-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--tumbaga-2); }
+.ini-btn.claro { background: #e6e9ff; box-shadow: 0 6px 0 #9aa3d8; }
+.ini-btn.verde { grid-column: span 2; background: linear-gradient(#7ee08a, #2f8a3a); color: #fff; box-shadow: 0 6px 0 #1c5e25; }
+.ini-pie { position: absolute; bottom: 14px; font-size: 13px; opacity: .6; text-align: center; padding: 0 10px; }
+.ini .inicio-sonido { position: absolute; top: 14px; right: 14px; }
+
+/* ---------- Sala ---------- */
+.pantalla-config { background: radial-gradient(ellipse at 50% 30%, #2a3a86, var(--anil) 50%, var(--noche)); }
+.config-caja { background: var(--crema); border: 0; border-radius: 26px; box-shadow: 0 0 0 6px var(--anil-2), 0 20px 50px rgba(0, 0, 0, .6); position: relative; overflow: hidden; }
+.config-caja::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--mola); }
+.codigo-sala { background: var(--anil); color: var(--tumbaga); }
+.config-jugador { border-radius: 16px; }
+
+/* Cartas de región */
+.cr-heroe { background: var(--crema); border: 0; border-radius: 20px; padding: 0 0 10px; box-shadow: 0 0 0 4px var(--fc), 0 8px 18px rgba(0, 0, 0, .3); overflow: hidden; gap: 6px; }
+.cr-heroe > *:not(.cr-heroe-banda):not(.cr-heroe-arte) { margin: 0 10px; }
+.cr-heroe-banda { display: flex; align-items: center; gap: 8px; background: var(--fc); color: #fff; font-family: 'Lilita One'; font-size: 20px; padding: 6px 10px; }
+.cr-heroe-banda i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .25); display: grid; place-items: center; }
+.cr-heroe-arte { height: 160px; border-radius: 0; background: radial-gradient(circle at 50% 30%, #fff, var(--fcl)); }
+.cr-heroe-nombre { font-family: 'Lilita One'; font-size: 18px; color: var(--fc); filter: brightness(.8); }
+.cr-heroe-nombre small { color: var(--tinta); }
+.cr-heroe-linea.destino { background: var(--fcl); }
+.cr-heroe.clic:hover { transform: translateY(-4px); box-shadow: 0 0 0 4px var(--fc), 0 0 0 9px var(--tumbaga), 0 12px 24px rgba(0, 0, 0, .35); }
+
+/* ---------- Cartas del juego: marco blanco, banda de color con zigzag y costo de tumbaga ---------- */
+.cr-carta { background: var(--crema); border: 0; border-radius: 8cqw; box-shadow: 0 0 0 2.4cqw var(--fc), 0 0 0 3.4cqw var(--tinta), 0 5cqw 10cqw rgba(0, 0, 0, .5); }
+.cr-cab { background: var(--fc); border-radius: 7cqw 7cqw 0 0; padding: 3cqw 3.5cqw 4.5cqw; min-height: 20cqw; position: relative; }
+.cr-cab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2.4cqw; height: 4.8cqw; background: linear-gradient(135deg, var(--fc) 33%, transparent 33%) 0 0 / 4.8cqw 4.8cqw, linear-gradient(225deg, var(--fc) 33%, transparent 33%) 0 0 / 4.8cqw 4.8cqw; }
+.cr-nombre { font-family: 'Lilita One'; color: #fff; text-shadow: 0 .6cqw 0 rgba(0, 0, 0, .35); font-size: 8cqw; }
+.cr-carta.f-neutra .cr-cab { background: #5b6390; } .cr-carta.f-neutra .cr-cab::after { background: linear-gradient(135deg, #5b6390 33%, transparent 33%) 0 0 / 4.8cqw 4.8cqw, linear-gradient(225deg, #5b6390 33%, transparent 33%) 0 0 / 4.8cqw 4.8cqw; }
+.cr-costo { background: radial-gradient(circle at 35% 30%, #fff3b0, #f2b705 55%, #a86f00); color: var(--tinta); border: 0; box-shadow: 0 0 0 1cqw #fff, 0 1.2cqw 0 rgba(0, 0, 0, .35); font-family: 'Lilita One'; }
+.cr-arte { border: 0; margin: 4cqw 4cqw 0; border-radius: 5cqw; box-shadow: inset 0 0 0 .8cqw rgba(0, 0, 0, .12); background: radial-gradient(circle at 50% 40%, #fff, var(--fcl)); }
+.cr-tipo { color: var(--fc); filter: brightness(.75); text-align: center; }
+.cr-texto { color: var(--tinta); }
+.cr-aliado, .cr-sac { border-top: 0; background: var(--fcl); border-radius: 4cqw; padding: 1.5cqw; }
+.cr-sac { background: #e7e3f3; }
+.ef-num { font-family: 'Lilita One'; }
+.cr-defensa { background: #4b5280; font-family: 'Lilita One'; }
+.cr-defensa.guardia { background: linear-gradient(#ffd34d, #c98a04); color: var(--tinta); }
+.cr-rebaja { position: absolute; left: -3cqw; top: -3cqw; width: 17cqw; height: 17cqw; border-radius: 50%; background: #2f8a3a; color: #fff; display: grid; place-items: center; font-family: 'Lilita One'; font-size: 10cqw; box-shadow: 0 0 0 1cqw #fff, 0 1cqw 3cqw rgba(0, 0, 0, .5); z-index: 3; animation: latido 1.2s infinite; }
+.cr-carta.comprable { box-shadow: 0 0 0 2.4cqw var(--fc), 0 0 0 4cqw var(--tumbaga), 0 0 10cqw 4cqw rgba(242, 183, 5, .8); }
+.cr-carta.listo { box-shadow: 0 0 0 2.4cqw var(--fc), 0 0 0 4cqw #7ee08a, 0 0 10cqw 4cqw rgba(126, 224, 138, .7); }
+.cr-carta.derribable { box-shadow: 0 0 0 2.4cqw var(--fc), 0 0 0 4cqw #ff5a3c, 0 0 10cqw 4cqw rgba(255, 90, 60, .8); }
+.cr-carta.aliada { box-shadow: 0 0 0 2.4cqw var(--fc), 0 0 0 4.2cqw #fff, 0 0 10cqw 4cqw var(--fc); }
+.cr-carta.compacta .cr-cab { min-height: 22cqw; } .cr-carta.compacta .cr-nombre { font-size: 10cqw; }
+
+/* ---------- Mesa ---------- */
+.cr-mesa { background-color: var(--anil); background-size: cover; background-position: center; color: var(--crema); }
+.cr-mesa::before { opacity: .12; background: repeating-conic-gradient(from 45deg, var(--rc) 0 25%, transparent 0 50%) 0 0 / 60px 60px; }
+.cr-mesa::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(31, 42, 92, .2), rgba(11, 16, 38, .75) 90%); }
+.cr-mesa > * { z-index: 1; }
+.cr-velo { display: none; }
+.cr-rival, .cr-yo, .cr-recursos, .cr-cronica, .cr-menu { background: rgba(11, 16, 38, .88); border-radius: 24px; backdrop-filter: blur(4px); }
+.cr-rival, .cr-yo { border-width: 0; box-shadow: 0 0 0 4px var(--c), 0 10px 24px rgba(0, 0, 0, .5); }
+.cr-rival.actual, .cr-yo.actual { box-shadow: 0 0 0 4px var(--c), 0 0 0 9px var(--tumbaga), 0 0 30px rgba(242, 183, 5, .5); }
+.cr-retrato { border-width: 4px; background: radial-gradient(circle at 50% 35%, #fff, #cfd5ff); position: relative; overflow: visible; }
+.cr-retrato img { border-radius: 50%; height: 100%; object-position: 50% 10%; }
+.cr-retrato-reg { position: absolute; right: -6px; bottom: -6px; width: 34%; height: 34%; min-width: 26px; min-height: 26px; border-radius: 50%; background: var(--fc); color: #fff; display: grid; place-items: center; font-size: 15px; box-shadow: 0 0 0 3px #fff; }
+.cr-nombre-j { color: #fff; filter: none; }
+.cr-nombre-j::first-letter { color: var(--c); }
+.cr-vida i { color: #e8483a; text-shadow: 0 4px 0 var(--noche); }
+.cr-mercado { background: rgba(11, 16, 38, .55); border: 0; box-shadow: 0 0 0 4px rgba(242, 183, 5, .45), inset 0 0 40px rgba(0, 0, 0, .4); border-radius: 28px; }
+.cr-mercado::before { content: 'Mercado del Camino'; position: absolute; left: 50%; top: -16px; transform: translateX(-50%); background: var(--tumbaga); color: var(--tinta); font-family: 'Lilita One'; font-size: 17px; padding: 2px 18px; border-radius: 99px; white-space: nowrap; }
+.cr-dorso { border: 0; border-radius: 12px; box-shadow: 0 0 0 4px var(--crema), 4px 4px 0 4px var(--noche); background-size: cover; background-position: center; }
+.cr-mazo-camino span, .cr-pila b { color: #fff; text-shadow: 0 3px 0 var(--noche), 0 0 8px var(--noche); }
+.cr-contador { background: rgba(255, 255, 255, .07); }
+.cr-contador.oro b { color: var(--tumbaga); }
+.cr-destino { border: 0; border-radius: 999px; background: linear-gradient(#ffd34d, var(--tumbaga)); box-shadow: 0 3px 0 var(--tumbaga-2); }
+.cr-juego-tit, .cr-cronica-tit { color: var(--tumbaga) !important; }
+.cr-sacrificar { background: #4b2a7a; }
+.cr-decision-caja { background: var(--crema); border: 0; box-shadow: 0 0 0 6px var(--anil-2), 0 20px 50px rgba(0, 0, 0, .6); position: relative; overflow-x: hidden; }
+.cr-decision-caja::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--mola); }
+.cr-opcion { border: 0; box-shadow: 0 0 0 3px #c9cdea, 0 4px 0 #9aa3d8; }
+.cr-letrero { color: var(--tumbaga); -webkit-text-stroke: 3px var(--noche); text-shadow: 0 8px 0 var(--noche); }
+.cr-fin-caja { border: 0; box-shadow: 0 0 0 8px var(--tumbaga), 0 20px 60px rgba(0, 0, 0, .7); }
+.cr-fin-caja img { height: 280px; border-radius: 20px; }
+.boton-completa { background: #e6e9ff; border: 0; border-radius: 50%; }
+/* Mientras llega el arte nuevo: medallón de la región sobre patrón de mola */
+.cr-arte-pendiente { width: 100%; height: 100%; display: grid; place-items: center; align-content: center; gap: 1cqw; position: relative; overflow: hidden;
+  background: repeating-linear-gradient(45deg, var(--fcl) 0 6cqw, #fff 6cqw 12cqw); }
+.cr-arte-pendiente i { font-style: normal; width: 24cqw; height: 24cqw; border-radius: 50%; display: grid; place-items: center; font-size: 13cqw; color: #fff; background: var(--fc); box-shadow: 0 0 0 1.5cqw #fff, 0 0 0 3cqw var(--fc); }
+.cr-carta.f-neutra .cr-arte-pendiente i { background: #5b6390; box-shadow: 0 0 0 1.5cqw #fff, 0 0 0 3cqw #5b6390; }
+.cr-arte-pendiente span { font-family: 'Lilita One'; font-size: 5.5cqw; color: var(--fc); filter: brightness(.7); text-align: center; padding: 0 4cqw; line-height: 1.05; }
+.cr-carta.compacta .cr-arte-pendiente span { display: none; }
+.cr-nombre-j::first-letter { color: inherit; }
+.cr-arte img.viejo { filter: saturate(1.15); }
+.cr-yo { position: absolute; }
+.cr-yo .cr-fx-pos { left: 60px; top: 60px; }
+.cr-fx-grid { background-repeat: no-repeat; filter: drop-shadow(0 0 10px rgba(255, 255, 255, .35)); }
+/* Con arte nuevo: el retrato del líder muestra la cara */
+.cr-retrato img { object-position: 50% 12%; }
+.cr-heroe-arte img { object-fit: cover; object-position: 50% 15%; }
+.cr-carta .cr-arte img { object-fit: cover; object-position: 50% 40%; }
