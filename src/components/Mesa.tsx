@@ -468,7 +468,8 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
       {/* Tu mano */}
       <section className="cr-mano" aria-label={`Tu mano: ${n} cartas`} data-tut="mano">
         {me.mano.map((c, i) => (
-          <div key={c.uid} className="cr-mano-carta" style={{ marginLeft: i && n > 6 ? -Math.min(90, (n - 6) * 28) : undefined, zIndex: i }}>
+          <div key={c.uid} className="cr-mano-carta" style={{ marginLeft: i && n > 6 ? -Math.min(90, (n - 6) * 28) : undefined, zIndex: i,
+            ['--rot' as string]: `${(i - (n - 1) / 2) * 3.2}deg`, ['--dy' as string]: `${Math.pow(Math.abs(i - (n - 1) / 2), 2) * 3.5}px` }}>
             <Carta id={c.id} w={150} onClick={() => (libre ? hacer({ t: 'jugar', uid: c.uid }) : undefined)} className={libre ? 'jugable' : ''} />
           </div>
         ))}

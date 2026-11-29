@@ -1,5 +1,5 @@
 // Dibujo de las cartas de Camino Real (marco por facción, costo, arte, efectos, defensa).
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Ico } from './Iconos';
 import { useDobleClic } from './Ampliada';
 import { carta, CartaDef, Ef, FACCIONES, IMG, textoEf, Heroe } from '../game/data';
@@ -43,10 +43,22 @@ export function Carta({ id, w = 180, onClick, className, compacta, children, tit
   const d = carta(id);
   const [paso, setPaso] = useState(0); // 0 arte nuevo · 1 arte viejo · 2 medallón
   const clic = useDobleClic(id, onClick);
+  const caja = useRef<HTMLDivElement>(null);
   if (!d) return null;
+  // Inclinación 3D al pasar el mouse (solo con mouse; en pantallas táctiles no hace nada)
+  const inclinar = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || !caja.current) return;
+    const r = caja.current.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const st = caja.current.style;
+    st.setProperty('--ry', `${(x - 0.5) * 16}deg`); st.setProperty('--rx', `${(0.5 - y) * 14}deg`);
+    st.setProperty('--gx', `${x * 100}%`); st.setProperty('--gy', `${y * 100}%`);
+    caja.current.classList.add('inclinada');
+  };
+  const soltar = () => { const c = caja.current; if (!c) return; c.classList.remove('inclinada'); c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); };
   const f = d.faccion ? FACCIONES[d.faccion] : null;
   return (
-    <div className="cr-carta-caja" style={{ width: w }}>
+    <div ref={caja} className="cr-carta-caja" style={{ width: w }} onPointerMove={inclinar} onPointerLeave={soltar}>
     <div className={`cr-carta t-${d.tipo} ${d.faccion ? 'f-' + d.faccion : 'f-neutra'} ${compacta ? 'compacta' : ''} ${onClick ? 'clic' : ''} ${className ?? ''}`}
       style={{ ['--fc' as string]: f?.color ?? '#5b6390', ['--fcl' as string]: f?.claro ?? '#dfe3f7' }}
       {...clic} role={onClick ? 'button' : undefined} title={titulo ?? `${d.nombre}: ${textoEf(d.ef)}${d.aliado ? ` · Aliado: ${textoEf(d.aliado)}` : ''}${d.sacrificio ? ` · Sacrificio: ${textoEf(d.sacrificio)}` : ''}${TRIG.map(([k, lab]) => (d[k] ? ` · ${lab}: ${textoEf(d[k]!)}` : '')).join('')}`}>
