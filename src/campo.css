@@ -144,3 +144,29 @@
   padding: 4px 12px; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 3px 0 #1a0f07, 0 0 16px rgba(126, 224, 138, .8); animation: latido 1.2s infinite; white-space: nowrap; }
 .cr-preparar-chip:hover { background: #3fae4c; }
 .cr-ayuda.preparar { color: #7ee08a; }
+
+/* ================= Menú de la mesa, sonido y chat (encima de todo y con el estilo del juego) ================= */
+.cr-mesa .cr-menu { z-index: 42; padding: 6px 8px; gap: 6px; border-radius: 16px; background: rgba(11, 16, 38, .9); box-shadow: inset 0 0 0 1.5px rgba(242, 183, 5, .35), 0 6px 18px rgba(0, 0, 0, .4); }
+.cr-mesa .cr-menu .btn.chico { min-width: 38px; height: 34px; padding: 0 10px; border: 0; border-radius: 11px; font-size: 15px; font-weight: 900; color: #fbf4e4;
+  background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .2); }
+.cr-mesa .cr-menu .btn.chico:hover { background: #f2b705; color: #141b3d; }
+.cr-mesa .cr-menu .cr-ronda, .cr-mesa .cr-menu .cr-sala { color: #fbf4e4; font-size: 14px; }
+.cr-mesa .cr-menu .cr-ronda b, .cr-mesa .cr-menu .cr-sala b { color: #f2b705; }
+.cr-mesa .cr-mazo-camino { z-index: 3; }
+/* Panel de sonido: se abre hacia la derecha y por debajo del menú */
+.cr-mesa .control-sonido .popover, .ini2 .control-sonido .popover { right: auto; left: 0; top: calc(100% + 10px); width: 230px; z-index: 60; border: 0; border-radius: 16px; padding: 14px;
+  background: linear-gradient(170deg, #1d2760, #10163a); color: #fbf4e4; box-shadow: 0 0 0 2px #f2b705, 0 16px 34px rgba(0, 0, 0, .55); gap: 8px; font-size: 14px; }
+.ini2 .control-sonido .popover { left: auto; right: 0; }
+.control-sonido .popover label { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.control-sonido .popover input[type=range] { width: 100%; accent-color: #f2b705; }
+.control-sonido .popover input[type=checkbox] { width: 18px; height: 18px; accent-color: #f2b705; }
+.control-sonido .popover .btn { background: #f2b705; color: #141b3d; border: 0; border-radius: 10px; font-weight: 900; }
+/* Chat: a la derecha del mazo, oscuro */
+.cr-mesa .cr-chat { left: 140px; right: auto; top: 62px; z-index: 41; width: 400px; background: linear-gradient(170deg, #1d2760, #10163a); color: #fbf4e4; border-radius: 18px; padding: 10px;
+  box-shadow: 0 0 0 2px #f2b705, 0 16px 34px rgba(0, 0, 0, .55); }
+.cr-mesa .cr-chat .chat, .cr-mesa .cr-chat .chat-lista, .cr-mesa .cr-chat .chat-form { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #fbf4e4; }
+.cr-mesa .cr-chat .chat-lista { max-height: 220px; min-height: 60px; }
+.cr-mesa .cr-chat .chat-lista .nota { color: rgba(251, 244, 228, .55); font-style: italic; }
+.cr-mesa .cr-chat .chat-form input { background: rgba(255, 255, 255, .1) !important; color: #fbf4e4 !important; border: 0 !important; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .2); border-radius: 12px; }
+.cr-mesa .cr-chat .chat-form input::placeholder { color: rgba(251, 244, 228, .5); }
+.cr-mesa .cr-chat .chat-form button { background: #f2b705 !important; color: #141b3d !important; border: 0 !important; border-radius: 12px; font-family: 'Lilita One'; }
