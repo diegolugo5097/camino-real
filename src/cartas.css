@@ -271,3 +271,4 @@
 .cr-carta .ef-txt { overflow-wrap: anywhere; }
 /* Ampliada: tapa lo de abajo (sin tooltips de otras cartas) */
 .amp { pointer-events: auto; cursor: default; }
+.cr-carta { touch-action: manipulation; }

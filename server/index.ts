@@ -17,7 +17,9 @@ const PORT = Number(process.env.PORT ?? 3000);
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(DIR, '../dist');
 
-interface Asiento { nombre: string; ia: boolean; personaje: CharacterId | null; token: string | null; socketId: string | null }
+interface Asiento { nombre: string; ia: boolean; personaje: CharacterId | null; token: string | null; socketId: string | null;
+  /** La IA lo reemplazó en plena partida: puede volver y retomar su puesto. */
+  reemplazado?: boolean }
 interface Mensaje { de: string; color?: string; texto: string; t: number }
 interface Sala {
   codigo: string; host: string; n: number; asientos: Asiento[]; estado: GameState | null; modo: 'red' | 'mesa';
@@ -133,6 +135,15 @@ function accionValida(s: GameState, quien: number, a: Action): boolean {
 }
 
 io.on('connection', socket => {
+  /** Un jugador reemplazado por la IA vuelve: retoma su puesto con todo lo que tenía. */
+  const retomar = (sala: Sala, i: number) => {
+    const a = sala.asientos[i];
+    if (!sala.estado || !a.reemplazado) return;
+    a.ia = false; a.reemplazado = false;
+    sala.estado = { ...sala.estado, players: sala.estado.players.map((p, k) => (k === i ? { ...p, ia: false, nombre: a.nombre } : p)) };
+    sala.chat.push({ de: 'Sala', texto: `${a.nombre} volvió y retoma su lugar.`, t: Date.now() }); io.to(sala.codigo).emit('chat', sala.chat);
+    despues(sala); // cancela la jugada que la IA tuviera pendiente por él
+  };
   const unir = (sala: Sala, i: number) => {
     sala.asientos[i].socketId = socket.id;
     socket.data.sala = sala.codigo;
@@ -185,7 +196,18 @@ io.on('connection', socket => {
   socket.on('unirse', ({ codigo, nombre }, ack) => {
     const sala = salas.get(String(codigo ?? '').toUpperCase().trim());
     if (!sala) return ack?.({ ok: false, error: 'No existe una sala con ese código.' });
-    if (sala.estado) return ack?.({ ok: false, error: 'La partida ya empezó. Si eras jugador, usa el mismo navegador para reconectarte.' });
+    if (sala.estado) {
+      // Partida en curso: solo se puede entrar para retomar un puesto que la IA reemplazó (por el mismo nombre)
+      const nom = limpiarTexto(nombre).toLowerCase();
+      const libres = sala.asientos.map((a, k) => ({ a, k })).filter(x => x.a.reemplazado && !x.a.socketId);
+      const x = libres.find(y => y.a.nombre.toLowerCase() === nom) ?? (libres.length === 1 ? libres[0] : undefined);
+      if (!x) return ack?.({ ok: false, error: libres.length ? 'La partida ya empezó. Para volver a tu puesto escribe el mismo nombre con el que jugabas.' : 'La partida ya empezó y no hay puestos para retomar.' });
+      const token = nuevoToken();
+      Object.assign(x.a, { token });
+      ack?.({ ok: true, codigo: sala.codigo, token, asiento: x.k });
+      unir(sala, x.k); retomar(sala, x.k); emitirSala(sala); emitirEstado(sala);
+      return;
+    }
     const i = sala.asientos.slice(0, sala.n).findIndex(a => !a.ia && !a.token);
     if (i < 0) return ack?.({ ok: false, error: 'La sala está llena.' });
     const token = nuevoToken();
@@ -201,6 +223,8 @@ io.on('connection', socket => {
     if (!sala || i < 0) return ack?.({ ok: false });
     ack?.({ ok: true, codigo: sala.codigo, asiento: i });
     unir(sala, i);
+    retomar(sala, i);
+    emitirSala(sala); emitirEstado(sala);
   });
 
   socket.on('sala:config', ({ n, asiento, ia }) => {
@@ -271,7 +295,7 @@ io.on('connection', socket => {
     const sala = salaDe(socket); if (!sala?.estado) return;
     const yo = asientoDe(sala, socket); if (sala.asientos[yo]?.token !== sala.host) return;
     const a = sala.asientos[asiento]; if (!a || a.socketId || a.ia) return;
-    a.ia = true; sala.estado = { ...sala.estado, players: sala.estado.players.map((p, k) => (k === asiento ? { ...p, ia: true, nombre: `${p.nombre} (IA)` } : p)) };
+    a.ia = true; a.reemplazado = true; sala.estado = { ...sala.estado, players: sala.estado.players.map((p, k) => (k === asiento ? { ...p, ia: true, nombre: `${p.nombre} (IA)` } : p)) };
     sala.chat.push({ de: 'Sala', texto: `${a.nombre} fue reemplazado por la IA.`, t: Date.now() }); io.to(sala.codigo).emit('chat', sala.chat);
     emitirSala(sala); despues(sala);
   });

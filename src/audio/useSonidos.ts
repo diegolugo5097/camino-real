@@ -2,20 +2,23 @@ import { useEffect, useRef } from 'react';
 import { GameState } from '../game/engine';
 import { sonido } from './sonido';
 
-/** Sonido según cada línea nueva de la crónica. */
+/** Sonido según cada línea nueva de la crónica (los nombres son los archivos de public/sonidos/). */
 function efectoDeLog(t: string): string | null {
-  if (t.includes('gana la partida')) return 'fanfarria';
+  if (t.includes('gana la partida')) return 'victoria';
   if (t.startsWith('— Turno')) return 'turno';
-  if (t.includes('queda fuera')) return 'pierde';
-  if (t.includes(' le quita ')) return 'espada';
-  if (t.includes(' derriba ')) return 'gana';
-  if (t.includes(' Destino ')) return 'ancestral';
-  if (t.startsWith('Aliado')) return 'exag';
-  if (t.includes(' pone en juego ')) return 'equipar';
-  if (t.includes(' sacrifica ') || t.includes(' destierra ')) return 'castigo';
-  if (/ (compra|toma gratis)/.test(t)) return 'monedas';
-  if (t.includes(' de vida.') && t.includes(' gana ')) return 'reparar';
-  if (t.includes(' juega ') || t.includes(' usa a ')) return 'carta';
+  if (t.includes('queda fuera')) return 'eliminado';
+  if (t.includes(' le quita ')) return 'golpe';
+  if (t.includes(' derriba ')) return 'derribar';
+  if (t.includes(' Destino ')) return 'destino';
+  if (t.startsWith('Aliado')) return 'aliado';
+  if (t.includes(' pone en juego ')) return 'campeon';
+  if (t.includes(' sacrifica ') || t.includes(' destierra ')) return 'desterrar';
+  if (/ (compra|toma gratis)/.test(t)) return 'comprar';
+  if (t.includes(' baraja su descarte')) return 'barajar';
+  if (t.includes(' descarta ')) return 'descartar';
+  if (t.includes(' de vida.') && t.includes(' gana ')) return 'curar';
+  if (t.includes(' usa a ') || t.includes(' prepara a ')) return 'usar';
+  if (t.includes(' juega ')) return 'carta';
   return null;
 }
 

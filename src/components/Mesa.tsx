@@ -192,7 +192,7 @@ function PanelRival({ s, q, poder, apuntando, hover, onBlanco, onVer, fxs, nuevo
           return (
             <div key={x.c.uid} className={`cr-campeon-mesa ${nuevos.has(x.c.uid) ? 'entra' : ''}`} style={{ marginLeft: i && k > maxVer ? -Math.min(80, (k - maxVer) * 26) : undefined, zIndex: i }} data-obj={b} data-blanco={b} data-ok={derribable ? '1' : '0'}>
               <Carta id={x.c.id} w={104} className={`${x.usado ? 'usado' : ''} ${derribable ? 'derribable' : ''} ${hover === b ? 'apuntada' : ''}`}
-                onClick={apuntando ? undefined : () => (derribable ? onBlanco(b) : onVer(x.c.id))} titulo={derribable ? `Derribar a ${d.nombre} (cuesta ${d.defensa} de combate)` : undefined} />
+                onClick={apuntando ? undefined : () => { if (derribable) onBlanco(b); }} titulo={derribable ? `Derribar a ${d.nombre} (cuesta ${d.defensa} de combate)` : undefined} />
               {nuevos.has(x.c.uid) && <Aterriza color={colorDe(x.c.id)} fuerte guardia={d.guardia} />}
             </div>
           );
@@ -299,7 +299,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
   const onUp = (e: React.PointerEvent) => {
     presion.current = null;
     if (apunta?.modo === 'arrastre') { const b = blancoEn(e.clientX, e.clientY); if (esValido(b)) ejecutar(b!); else { setApunta(null); setHover(null); } }
-    setTimeout(() => { arrastro.current = false; }, 0);
+    setTimeout(() => { arrastro.current = false; }, 450);
   };
   const onDownCapture = (e: React.PointerEvent) => {
     if (apunta?.modo !== 'clic') return;
@@ -385,7 +385,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
 
       <div className="cr-agua" data-tut="agua">
         <div className="cr-slot">
-          <Carta id={AGUARDIENTE.id} w={132} onClick={() => (libre && t.oro >= AGUARDIENTE.costo && s.aguardientes > 0 ? hacer({ t: 'comprarAguardiente' }) : setVer(AGUARDIENTE.id))}
+          <Carta id={AGUARDIENTE.id} w={132} onClick={() => (libre && t.oro >= AGUARDIENTE.costo && s.aguardientes > 0 ? hacer({ t: 'comprarAguardiente' }) : undefined)}
             className={libre && t.oro >= AGUARDIENTE.costo && s.aguardientes > 0 ? 'comprable' : ''} />
           <span className="cr-quedan">Quedan {s.aguardientes}</span>
         </div>
@@ -397,7 +397,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
           const k = costoPara(def(c), me.personaje, t.descuento);
           return (
             <div key={c.uid} className="cr-slot aparece">
-              <Carta id={c.id} w={158} onClick={() => (libre && t.oro >= k ? hacer({ t: 'comprar', slot: i }) : setVer(c.id))} className={libre && t.oro >= k ? 'comprable' : ''}>
+              <Carta id={c.id} w={158} onClick={() => (libre && t.oro >= k ? hacer({ t: 'comprar', slot: i }) : undefined)} className={libre && t.oro >= k ? 'comprable' : ''}>
                 {k < def(c).costo && <span className="cr-rebaja" title="Descuento de tu región">{k}</span>}
               </Carta>
             </div>
@@ -416,7 +416,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
             return (
               <div key={c.uid} className={`cr-jugada ${nuevas.has(c.uid) ? 'entra' : ''} ${atk ? 'atacante' : ''}`} data-obj={'a-' + c.uid}
                 style={{ marginLeft: i && nJ > 5 ? -Math.min(70, (nJ - 5) * 16) : undefined, zIndex: i }} onPointerDown={atk ? presionar(c.uid) : undefined}>
-                <Carta id={c.id} w={112} onClick={() => { if (arrastro.current) return; atk ? alternar(c.uid) : setVer(c.id); }}
+                <Carta id={c.id} w={112} onClick={() => { if (arrastro.current) return; if (atk) alternar(c.uid); }}
                   className={`${t.aliadosHechos.includes(c.uid) ? 'aliada' : ''} ${sel.includes(c.uid) ? 'seleccionada' : ''}`}><ChipAtk u={c.uid} /></Carta>
                 {nuevas.has(c.uid) && <Aterriza color={colorDe(c.id)} />}
                 {libre && d.sacrificio && <button className="cr-sacrificar" onClick={() => hacer({ t: 'sacrificar', uid: c.uid })} title={textoEf(d.sacrificio)}>✝ {textoEf(d.sacrificio)}</button>}
@@ -440,7 +440,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
             <div key={x.c.uid} className={`cr-mi-campeon cr-campeon-mesa ${nuevas.has(x.c.uid) ? 'entra' : ''} ${atk ? 'atacante' : ''}`} data-obj={'a-' + x.c.uid} onPointerDown={atk ? presionar(x.c.uid) : undefined}
               style={{ marginLeft: i && me.campeones.length > 6 ? -Math.min(80, (me.campeones.length - 6) * 24) : undefined, zIndex: i }}>
               <Carta id={x.c.id} w={118} className={`${x.usado ? 'usado' : libre ? 'listo' : ''} ${sel.includes(x.c.uid) ? 'seleccionada' : ''}`}
-                onClick={() => { if (arrastro.current) return; if (libre && !x.usado) hacer({ t: 'usar', uid: x.c.uid }); else if (atk) alternar(x.c.uid); else setVer(x.c.id); }}
+                onClick={() => { if (arrastro.current) return; if (libre && !x.usado) hacer({ t: 'usar', uid: x.c.uid }); else if (atk) alternar(x.c.uid); }}
                 titulo={libre && !x.usado ? `Usar ${def(x.c).nombre}: ${textoEf(def(x.c).ef)}` : undefined}><ChipAtk u={x.c.uid} /></Carta>
               {libre && !x.usado && <span className="cr-usar-chip">↻ Usar</span>}
               {libre && x.usado && (t.preparar ?? 0) > 0 && <button className="cr-preparar-chip" onClick={e => { e.stopPropagation(); hacer({ t: 'preparar', uid: x.c.uid }); }} title="Este campeón se puede usar otra vez">↻ Preparar</button>}
@@ -469,7 +469,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
       <section className="cr-mano" aria-label={`Tu mano: ${n} cartas`} data-tut="mano">
         {me.mano.map((c, i) => (
           <div key={c.uid} className="cr-mano-carta" style={{ marginLeft: i && n > 6 ? -Math.min(90, (n - 6) * 28) : undefined, zIndex: i }}>
-            <Carta id={c.id} w={150} onClick={() => (libre ? hacer({ t: 'jugar', uid: c.uid }) : setVer(c.id))} className={libre ? 'jugable' : ''} />
+            <Carta id={c.id} w={150} onClick={() => (libre ? hacer({ t: 'jugar', uid: c.uid }) : undefined)} className={libre ? 'jugable' : ''} />
           </div>
         ))}
       </section>
@@ -563,7 +563,7 @@ export function Mesa({ s, yo, sala, dispatch, chat, enviarChat, onSalir, onNueva
                 <div className="cr-visor-grid">
                   {grupos.map(g => (
                     <div key={g.id} className="cr-visor-carta">
-                      <Carta id={g.id} w={170} onClick={() => setVer(g.id)} />
+                      <Carta id={g.id} w={170} />
                       {g.n > 1 && <span className="cr-visor-n">×{g.n}</span>}
                     </div>
                   ))}

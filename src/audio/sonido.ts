@@ -40,6 +40,7 @@ class MotorSonido {
       this.reverb = this.ctx.createConvolver(); this.reverb.buffer = this.impulso(1.8);
       this.reverbGain = this.ctx.createGain(); this.reverbGain.gain.value = 0.25;
       this.reverb.connect(this.reverbGain); this.reverbGain.connect(this.master);
+      this.precargarSonidos();
       this.aplicarVolumen();
       // Si ya había un ambiente pedido antes del primer toque, arranca la música ahora
       const a = this.ambiente; this.ambiente = null; if (a) this.setAmbiente(a);
@@ -100,8 +101,36 @@ class MotorSonido {
   }
 
   // ---------------- Efectos ----------------
+  // ---------------- Efectos en archivo (public/sonidos/<nombre>.mp3) ----------------
+  /** Si existe el archivo se usa; si no, se toca el sonido sintetizado equivalente. */
+  static readonly ARCHIVOS: Record<string, string> = {
+    clic: 'clic', carta: 'carta', usar: 'carta', campeon: 'equipar', comprar: 'monedas', golpe: 'espada', derribar: 'gana',
+    curar: 'reparar', aliado: 'exag', desterrar: 'castigo', descartar: 'carta', barajar: 'dados', destino: 'ancestral',
+    turno: 'turno', eliminado: 'pierde', victoria: 'fanfarria', mensaje: 'mensaje',
+  };
+  private sonidos = new Map<string, AudioBuffer | 'no' | 'cargando'>();
+  private cargarSonido(n: string) {
+    if (!this.ctx || this.sonidos.has(n)) return;
+    this.sonidos.set(n, 'cargando');
+    fetch(`${import.meta.env.BASE_URL}sonidos/${n}.mp3`)
+      .then(r => { if (!r.ok || !/audio|mpeg|octet/.test(r.headers.get('content-type') ?? '')) throw new Error(); return r.arrayBuffer(); })
+      .then(b => this.ctx!.decodeAudioData(b))
+      .then(buf => this.sonidos.set(n, buf))
+      .catch(() => this.sonidos.set(n, 'no'));
+  }
+  /** Carga de una vez todos los archivos de efectos (se llama al primer toque). */
+  precargarSonidos() { Object.keys(MotorSonido.ARCHIVOS).forEach(n => this.cargarSonido(n)); }
+
   efecto(nombre: string) {
     if (!this.ctx || !this.efectosOn) return;
+    if (MotorSonido.ARCHIVOS[nombre]) {
+      const b = this.sonidos.get(nombre);
+      if (b === undefined) this.cargarSonido(nombre);
+      if (b && b !== 'no' && b !== 'cargando') {
+        const src = this.ctx.createBufferSource(); src.buffer = b; src.connect(this.sfx); src.start(); return;
+      }
+      nombre = MotorSonido.ARCHIVOS[nombre];
+    }
     const t = this.ctx.currentTime + 0.01;
     const nota = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
     switch (nombre) {

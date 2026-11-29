@@ -39,7 +39,7 @@ function PartesCarta() {
 const PASOS: Paso[] = [
   { titulo: '¡Bienvenido al Camino Real!', texto: <>Cada jugador representa una región de Colombia. Todos empiezan con <b>50 de vida</b>. Gana el último arriero que quede en pie. Te mostramos la mesa en un minuto.</> },
   { zona: 'mano', titulo: 'Tu mano', texto: <>Cada turno tienes 5 cartas. <b>Tócalas para jugarlas</b>: te dan oro, combate, vida y otros efectos. También puedes usar «Jugar todo».</> },
-  { zona: 'mano', titulo: 'Mira cualquier carta en grande', texto: <><b>Mantén presionada una carta</b> (con el dedo o con el clic sostenido) y se abre en grande con la <b>explicación completa</b> de lo que hace. Al soltar se cierra y la carta <b>no se juega</b>. Sirve con todas: las de tu mano, el mercado, los campeones y el descarte.</> },
+  { zona: 'mano', titulo: 'Mira cualquier carta en grande', texto: <><b>Un toque (un clic)</b> juega, compra o usa la carta. <b>Dos toques seguidos (doble clic)</b> la abren en grande con la <b>explicación completa</b> de lo que hace, sin jugarla. Toca en cualquier parte para cerrarla. Sirve con todas: tu mano, el mercado, los campeones y el descarte.</> },
   { titulo: 'Las partes de una carta', ancho: 820, texto: <PartesCarta /> },
   { zona: 'recursos', titulo: 'Oro y combate', texto: <>El <b>oro</b> sirve para comprar cartas. El <b>combate</b> sirve para atacar. Lo que no gastes se pierde al terminar el turno.</> },
   { zona: 'mercado', titulo: 'El Mercado del Camino', texto: <>Compra cartas con tu oro: van a tu descarte y salen más adelante, así tu mazo se vuelve más fuerte. La <b>primera carta de tu región</b> en cada turno cuesta 1 oro menos.</> },

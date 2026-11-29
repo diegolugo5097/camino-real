@@ -19,6 +19,7 @@ export function Reglas({ onCerrar }: { onCerrar: () => void }) {
           <li><b>Aliados:</b> si tienes en juego otra carta de la misma facción, se activa su efecto de aliado.</li>
           <li><b>Sacrificio <Ico id="sacrificio" />:</b> algunas cartas se pueden quitar del juego para un efecto fuerte.</li>
           <li><b>Destino <Ico id="destino" />:</b> cada región tiene un poder especial que usa una sola vez en la partida.</li>
+          <li><b>Ver una carta en grande:</b> haz doble clic (o dos toques) sobre cualquier carta. Con un solo clic la juegas, la compras o la usas.</li>
           <li><b>Atacar:</b> cada carta que te dio combate muestra <Ico id="ataque" /> y su número. Toca las que quieras y arrastra la flecha hacia un rival o un campeón. Desde el contador de combate atacas con todo.</li>
           <li><b>Disparadores:</b> <i>Al entrar</i> (al poner el campeón), <i>Al descartarla</i> (si la descartas de tu mano), <i>Al caer</i> (cuando derriban al campeón) y <i>Al comprarla</i>. El oro o combate que ganes fuera de tu turno se guarda para tu próximo turno.</li>
           <li><b>Los Arrieros <Ico id="arrieros" />:</b> los personajes de Arrieros y Cuchillos aparecen como campeones; se ayudan entre ellos como aliados.</li>

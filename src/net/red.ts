@@ -1,5 +1,6 @@
 // Cliente de red: conexión con el servidor de salas (Socket.io).
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { sonido } from '../audio/sonido';
 import { io, Socket } from 'socket.io-client';
 import { Action, GameState, restaurar } from '../game/engine';
 import { CharacterId } from '../game/data';
@@ -48,7 +49,7 @@ export function useRed(activo: boolean, rol: 'jugador' | 'mesa' = 'jugador') {
     s.on('disconnect', () => setConectado(false));
     s.on('sala', (x: SalaInfo) => setSala(x));
     s.on('estado', (x: GameState) => { paso.current = x.paso ?? 0; setEstado(restaurar(x)); });
-    s.on('chat', (x: Mensaje[]) => setChat(x));
+    s.on('chat', (x: Mensaje[]) => setChat(prev => { if (x.length > prev.length && prev.length) sonido.efecto('mensaje'); return x; }));
     s.on('anuncio', (x: Anuncio) => setAnuncios(a => [...a, x]));
     s.on('aviso', (x: string) => setAviso(x));
     s.on('expulsado', () => { guardarSesion(null); setSala(null); setEstado(null); setAviso('El anfitrión cambió tu puesto a IA.'); });

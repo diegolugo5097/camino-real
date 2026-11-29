@@ -1,0 +1,22 @@
+Efectos de sonido de Camino Real
+================================
+Pon aquí archivos MP3 cortos con estos nombres exactos (en minúsculas).
+Si falta alguno, el juego usa su sonido sintetizado.
+
+  clic.mp3       Tocar un botón
+  carta.mp3      Jugar una carta de la mano
+  usar.mp3       Usar o preparar un campeón
+  campeon.mp3    Poner un campeón en la mesa
+  comprar.mp3    Comprar una carta del mercado
+  golpe.mp3      Quitarle vida a un rival
+  derribar.mp3   Derribar un campeón
+  curar.mp3      Ganar vida
+  aliado.mp3     Se activa un aliado
+  desterrar.mp3  Desterrar o sacrificar una carta
+  descartar.mp3  Descartar una carta
+  barajar.mp3    Barajar el descarte para formar el mazo
+  destino.mp3    Usar el Destino de la región
+  turno.mp3      Empieza un turno
+  eliminado.mp3  Un jugador queda fuera
+  victoria.mp3   Alguien gana la partida
+  mensaje.mp3    Llega un mensaje al chat

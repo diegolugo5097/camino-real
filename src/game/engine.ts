@@ -75,6 +75,7 @@ function robar(s: GameState, p: Player, n: number) {
     if (!p.mazo.length) {
       if (!p.descarte.length) break;
       p.mazo = barajar(s, p.descarte); p.descarte = [];
+      log(s, `${p.nombre} baraja su descarte: es su nuevo mazo.`, p.id);
     }
     p.mano.push(p.mazo.pop()!); robadas++;
   }

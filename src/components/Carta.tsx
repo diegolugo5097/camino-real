@@ -1,7 +1,7 @@
 // Dibujo de las cartas de Camino Real (marco por facción, costo, arte, efectos, defensa).
 import { useState } from 'react';
 import { Ico } from './Iconos';
-import { useMantener } from './Ampliada';
+import { useDobleClic } from './Ampliada';
 import { carta, CartaDef, Ef, FACCIONES, IMG, textoEf, Heroe } from '../game/data';
 
 /** Disparadores: [campo, etiqueta, clase, ayuda] */
@@ -42,14 +42,14 @@ export function Carta({ id, w = 180, onClick, className, compacta, children, tit
 }) {
   const d = carta(id);
   const [paso, setPaso] = useState(0); // 0 arte nuevo · 1 arte viejo · 2 medallón
-  const mantener = useMantener(id);
+  const clic = useDobleClic(id, onClick);
   if (!d) return null;
   const f = d.faccion ? FACCIONES[d.faccion] : null;
   return (
     <div className="cr-carta-caja" style={{ width: w }}>
     <div className={`cr-carta t-${d.tipo} ${d.faccion ? 'f-' + d.faccion : 'f-neutra'} ${compacta ? 'compacta' : ''} ${onClick ? 'clic' : ''} ${className ?? ''}`}
       style={{ ['--fc' as string]: f?.color ?? '#5b6390', ['--fcl' as string]: f?.claro ?? '#dfe3f7' }}
-      onClick={onClick} {...mantener} role={onClick ? 'button' : undefined} title={titulo ?? `${d.nombre}: ${textoEf(d.ef)}${d.aliado ? ` · Aliado: ${textoEf(d.aliado)}` : ''}${d.sacrificio ? ` · Sacrificio: ${textoEf(d.sacrificio)}` : ''}${TRIG.map(([k, lab]) => (d[k] ? ` · ${lab}: ${textoEf(d[k]!)}` : '')).join('')}`}>
+      {...clic} role={onClick ? 'button' : undefined} title={titulo ?? `${d.nombre}: ${textoEf(d.ef)}${d.aliado ? ` · Aliado: ${textoEf(d.aliado)}` : ''}${d.sacrificio ? ` · Sacrificio: ${textoEf(d.sacrificio)}` : ''}${TRIG.map(([k, lab]) => (d[k] ? ` · ${lab}: ${textoEf(d[k]!)}` : '')).join('')}`}>
       <div className="cr-arte">
         {paso === 2 || (paso === 1 && !d.viejo)
           ? <div className="cr-arte-pendiente"><i>{f?.icono ?? '✦'}</i><span>{d.nombre}</span></div>
